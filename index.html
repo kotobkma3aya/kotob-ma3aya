@@ -1002,96 +1002,66 @@ document.addEventListener('DOMContentLoaded', function(){
 .ktbk-u, #ktbk-msgs .ktbk-u, #ai-chat-window .user-msg, #ai-chat-window .msg-user, #ai-chat-window .user-message, #ai-chat-window div[class*="user"] { background: #DCF8C6 !important; color: #111111 !important; font-size: 14px !important; font-weight: 600 !important; padding: 8px 12px !important; border-radius: 12px !important; opacity: 1 !important; box-shadow: none !important; }
 .ktbk-b, #ktbk-msgs .ktbk-b, #ai-chat-window .bot-msg, #ai-chat-window .msg-bot, #ai-chat-window .ai-message, #ai-chat-window div[class*="bot"] { background: #FFFFFF !important; color: #111111 !important; font-size: 14px !important; font-weight: 400 !important; padding: 8px 12px !important; border-radius: 12px !important; border: 1px solid #E5E5E5 !important; opacity: 1 !important; }
 </style>
- <!-- ===== شاشة استنى لحظة ===== -->
-<div id="waitOverlay" class="gate-overlay no-gate" style="display:none;">
-  <div class="gate-box no-gate">
-    <h2 style="margin:0;">استنى لحظة ✋</h2>
-    <p style="margin:10px 0;">قبل ما تكمل، عندنا سؤال صغير ليك...</p>
-    <button type="button" class="no-gate" onclick="goToSource()" style="background:#075E54;color:#fff;border:none;padding:12px 30px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;">اتفضل 👈</button>
-  </div>
+<!-- ===== زرار عرفتنا منين فوق ===== -->
+<div id="sourceBar" style="position:sticky;top:0;z-index:9999;background:#075E54;color:#fff;padding:10px;text-align:center;font-weight:bold;">
+  عرفتنا منين؟ 📍
+  <button onclick="openSource()" style="background:#25D366;color:#fff;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin-right:8px;">جاوب هنا 👈</button>
 </div>
 
 <!-- ===== شاشة عرفتنا منين ===== -->
-<div id="sourceOverlay" class="gate-overlay no-gate" style="display:none;">
-  <div class="gate-box no-gate">
+<div id="sourceOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:18px;padding:22px;text-align:center;max-width:380px;width:100%;">
     <h2 style="margin:0;">عرفتنا منين؟ 📍</h2>
     <p style="margin:10px 0;">اختار واحدة بس عشان نعرف نوصل لصحابك أكتر</p>
-    <select id="gateSource" onchange="checkOther()" class="no-gate" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;">
+    <select id="gateSource" onchange="checkOther()" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;">
       <option value="واتساب">واتساب</option>
       <option value="من صاحب">من صاحب</option>
       <option value="من المدرسة">من المدرسة</option>
       <option value="أخرى">أخرى</option>
     </select>
-    <input id="gateOther" class="no-gate" type="text" placeholder="اكتب عرفتنا منين؟ 🤔" style="display:none;width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;margin-top:10px;box-sizing:border-box;">
+    <input id="gateOther" type="text" placeholder="اكتب عرفتنا منين؟ 🤔" style="display:none;width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;margin-top:10px;box-sizing:border-box;">
     <div style="display:flex;gap:8px;margin-top:12px;">
-      <button type="button" class="no-gate" onclick="sendGateSource()" style="flex:1;background:#25D366;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;">إرسال وكمل 🚀</button>
-      <button type="button" class="no-gate" onclick="skipGateSource()" style="background:#64748b;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer;">تخطي ⏭️</button>
+      <button onclick="sendGateSource()" style="flex:1;background:#25D366;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;">إرسال 🚀</button>
+      <button onclick="closeSource()" style="background:#64748b;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:bold;cursor:pointer;">اقفل ✖️</button>
     </div>
   </div>
 </div>
 
-<style>
-.gate-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;}
-.gate-box{background:#fff;border-radius:18px;padding:22px;text-align:center;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);}
-</style>
-
 <script>
-let pendingEl = null;
-let allowNextClick = false;
 const WORKER_URL = "https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev/";
 
-document.addEventListener('click', function(e){
-  if(allowNextClick) return;
-  if(e.target.closest('.no-gate')) return;
-  let btn = e.target.closest('button, a');
-  if(!btn) return;
-  if(localStorage.getItem('sourceDone') === '1') return;
-  e.preventDefault();
-  e.stopPropagation();
-  pendingEl = btn;
-  document.getElementById('waitOverlay').style.display = 'flex';
-}, true);
-
-function goToSource(){
-  document.getElementById('waitOverlay').style.display = 'none';
-  document.getElementById('sourceOverlay').style.display = 'flex';
+// لو جاوب قبل كده، اخفي الزرار اللي فوق
+if(localStorage.getItem('sourceDone') === '1'){
+  document.getElementById('sourceBar').style.display = 'none';
 }
 
+function openSource(){
+  document.getElementById('sourceOverlay').style.display = 'flex';
+}
+function closeSource(){
+  document.getElementById('sourceOverlay').style.display = 'none';
+}
 function checkOther(){
   let val = document.getElementById('gateSource').value;
   document.getElementById('gateOther').style.display = val === 'أخرى' ? 'block' : 'none';
 }
-
 async function sendGateSource(){
   let source = document.getElementById('gateSource').value;
   if(source === 'أخرى'){
     let other = document.getElementById('gateOther').value.trim();
     if(other) source = 'أخرى: ' + other;
   }
-  await sendAndContinue(source);
-}
-
-function skipGateSource(){
-  sendAndContinue('تخطي - مرضيش يقول');
-}
-
-async function sendAndContinue(source){
-  let text = `📍 حد جديد عرفنا منين؟\n\n📍 المصدر: ${source}`;
   try{
     await fetch(WORKER_URL, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ text: text, type: 'source' })
+      body: JSON.stringify({ text: `📍 حد جديد عرفنا منين؟\n\n📍 المصدر: ${source}`, type: 'source' })
     });
   }catch(err){}
   document.getElementById('sourceOverlay').style.display = 'none';
+  document.getElementById('sourceBar').style.display = 'none';
   localStorage.setItem('sourceDone', '1');
-  if(pendingEl){
-    allowNextClick = true;
-    pendingEl.click();
-    setTimeout(()=>{ allowNextClick = false; }, 500);
-    pendingEl = null;
-  }
+  alert('شكرا ليك! ❤️ كمل براحتك');
 }
 </script>
 </body>
