@@ -1031,28 +1031,31 @@ document.addEventListener('DOMContentLoaded', function(){
 </div>
 
 <script>
-const WORKER_URL = "https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev/";
+var WORKER_URL_SOURCE = "https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev/";
 
 if(localStorage.getItem('sourceDone') === '1'){
-  document.getElementById('sourceBar').style.display = 'none';
+  var sb = document.getElementById('sourceBar');
+  if(sb) sb.style.display = 'none';
 }
 
 function openSource(){
-  document.getElementById('sourceOverlay').style.display = 'flex';
+  var el = document.getElementById('sourceOverlay');
+  if(el) el.style.display = 'flex';
 }
 function closeSource(){
-  document.getElementById('sourceOverlay').style.display = 'none';
+  var el = document.getElementById('sourceOverlay');
+  if(el) el.style.display = 'none';
 }
 function checkOther(){
-  let val = document.getElementById('gateSource').value;
+  var val = document.getElementById('gateSource').value;
   document.getElementById('gateSocial').style.display = val === 'وسائل التواصل الاجتماعي' ? 'block' : 'none';
   document.getElementById('gateOther').style.display = val === 'أخرى' ? 'block' : 'none';
 }
 async function sendGateSource(){
-  let source = document.getElementById('gateSource').value;
+  var source = document.getElementById('gateSource').value;
 
   if(source === 'وسائل التواصل الاجتماعي'){
-    let social = document.getElementById('gateSocial').value.trim();
+    var social = document.getElementById('gateSocial').value.trim();
     if(!social){
       alert('اكتب منين بالظبط؟ يوتيوب ولا تيك توك ولا فيسبوك؟ 📱');
       return;
@@ -1061,7 +1064,7 @@ async function sendGateSource(){
   }
 
   if(source === 'أخرى'){
-    let other = document.getElementById('gateOther').value.trim();
+    var other = document.getElementById('gateOther').value.trim();
     if(!other){
       alert('اكتب عرفتنا منين؟ 🤔');
       return;
@@ -1070,10 +1073,10 @@ async function sendGateSource(){
   }
 
   try{
-    await fetch(WORKER_URL, {
+    await fetch(WORKER_URL_SOURCE, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ text: `📍 حد جديد عرفنا منين؟\n\n📍 المصدر: ${source}`, type: 'source' })
+      body: JSON.stringify({ text: '📍 حد جديد عرفنا منين؟\n\n📍 المصدر: ' + source, type: 'source' })
     });
   }catch(err){}
   document.getElementById('sourceOverlay').style.display = 'none';
