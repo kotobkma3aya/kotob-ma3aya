@@ -920,6 +920,74 @@ function toggleRecord(){
 var mediaRecorder = null;
 var audioChunks = [];
 var isRecording = false;
+ var aiChats = JSON.parse(localStorage.getItem('aiChats') || '[]');
+var currentChatId = localStorage.getItem('aiCurrentChat') || (Date.now() + '');
+localStorage.setItem('aiCurrentChat', currentChatId);
+function saveCurrentChat(){
+  var body = document.getElementById('aiChatBody');
+  var first = body.querySelector('.ai-msg.user');
+  if(!first) return;
+  var clone = body.cloneNode(true);
+  clone.querySelectorAll('img').forEach(function(im){ im.replaceWith(document.createTextNode('📷')); });
+  var title = first.textContent.trim().slice(0, 35) || 'شات جديد';
+  var ex = aiChats.find(function(c){ return c.id == currentChatId; });
+  if(ex){ ex.title = title; ex.html = clone.innerHTML; }
+  else aiChats.unshift({id: currentChatId, title: title, html: clone.innerHTML});
+  try{ localStorage.setItem('aiChats', JSON.stringify(aiChats)); }catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  var list = document.getElementById('aiHistoryList');
+  list.innerHTML = '';
+  if(!aiChats.length){ list.textContent = 'لسه مفيش شاتات قديمة'; return; }
+  aiChats.forEach(function(c){
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:6px;align-items:center;padding:4px';
+    var btn = document.createElement('button');
+    btn.textContent = (c.id == currentChatId ? '🟢 ' : '💬 ') + c.title;
+    btn.style.cssText = 'flex:1;text-align:right;background:#f0f7f5;border:none;padding:8px;border-radius:6px;cursor:pointer;font-size:13px';
+    btn.onclick = function(){ openAIChat(c.id); };
+    var del = document.createElement('button');
+    del.textContent = '🗑️';
+    del.style.cssText = 'background:none;border:none;cursor:pointer';
+    del.onclick = function(){ deleteAIChat(c.id); };
+    row.appendChild(btn); row.appendChild(del); list.appendChild(row);
+  });
+}
+function toggleHistory(){
+  var list = document.getElementById('aiHistoryList');
+  renderHistory();
+  list.style.display = list.style.display == 'none' ? 'block' : 'none';
+}
+function newAIChat(){
+  saveCurrentChat();
+  currentChatId = Date.now() + '';
+  localStorage.setItem('aiCurrentChat', currentChatId);
+  document.getElementById('aiChatBody').innerHTML = '<div class="ai-msg bot">يا هلا بيك 👋 ده شات جديد، اسألني عن أي حاجة</div>';
+  document.getElementById('aiHistoryList').style.display = 'none';
+}
+function openAIChat(id){
+  saveCurrentChat();
+  var c = aiChats.find(function(x){ return x.id == id; });
+  if(!c) return;
+  currentChatId = id;
+  localStorage.setItem('aiCurrentChat', id);
+  document.getElementById('aiChatBody').innerHTML = c.html;
+  document.getElementById('aiHistoryList').style.display = 'none';
+}
+function deleteAIChat(id){
+  aiChats = aiChats.filter(function(c){ return c.id != id; });
+  localStorage.setItem('aiChats', JSON.stringify(aiChats));
+  if(id == currentChatId) newAIChat();
+  renderHistory();
+}
+(function(){
+  var saved = aiChats.find(function(c){ return c.id == currentChatId; });
+  if(saved) document.getElementById('aiChatBody').innerHTML = saved.html;
+  var timer;
+  new MutationObserver(function(){ clearTimeout(timer); timer = setTimeout(saveCurrentChat, 400); })
+    .observe(document.getElementById('aiChatBody'), {childList:true, subtree:true});
+})();
 var pendingImage = null;
 var pendingImageType = '';
 function handleFileUpload(input){
