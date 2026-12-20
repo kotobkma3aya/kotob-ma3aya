@@ -813,7 +813,7 @@ function sendAIMessage(){
   addAIMsg('ثانية واحدة ...', false);
   var box = document.getElementById('aiChatBody');
   function tryAI(attempt){
- fetch('https://muddy-dawn-8ccd.kotobkma3aya.workers.dev/?q=' + encodeURIComponent(val), { headers: { 'Accept': 'text/plain' } })
+ fetch('https://muddy-dawn-8ccd.kotobkma3aya.workers.dev/', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({q:val, image:pendingImage, type:pendingImageType}) })
     .then(function(r){
       if(!r.ok) throw new Error('server busy');
       return r.text();
