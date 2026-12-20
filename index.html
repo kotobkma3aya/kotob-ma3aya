@@ -915,10 +915,23 @@ function toggleRecord(){
 var mediaRecorder = null;
 var audioChunks = [];
 var isRecording = false;
+var pendingImage = null;
+var pendingImageType = '';
 function handleFileUpload(input){
   if(!input.files || !input.files[0]) return;
   var file = input.files[0];
-  addAIMsg('وصلتني الصورة / الملف: ' + file.name + ' 📎<br>اكتبلي بقى سؤالك عنها إيه؟', false);
+  if(!file.type.startsWith('image/')){
+    addAIMsg('ابعت صورة بس يا بطل، الملفات التانية لسه مش بدعمها', false);
+    input.value = '';
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    pendingImage = e.target.result.split(',')[1];
+    pendingImageType = file.type;
+    addAIMsg('وصلتني الصورة 📷<br><img src="' + e.target.result + '" style="max-width:220px;border-radius:10px;margin-top:6px"><br>اكتبلي بقى سؤالك عنها ايه؟', false);
+  };
+  reader.readAsDataURL(file);
   input.value = '';
 }
 function showRateForm(){
