@@ -481,7 +481,11 @@ function toggleAIChat(){ var w=document.getElementById('ai-chat-window'); if(w){
         <button type="button" onclick="showAdminForm()" style="background-color: #075E54; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;">👤 تحويل إلى المسؤول</button>
         <button type="button" onclick="showRateForm()" style="background-color: #FFC107; color: #111; border: none; padding: 6px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;">⭐ قيّم المكتبة</button>
     </div>
-
+<div style="padding:8px 12px;background:#f5f5f5;display:flex;gap:6px;justify-content:center;border-bottom:1px solid #e2e8f0">
+<button type="button" onclick="newAIChat()" style="background:#075E54;color:white;border:none;padding:6px 14px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px">➕ شات جديد</button>
+<button type="button" onclick="toggleHistory()" style="background:white;color:#075E54;border:1px solid #075E54;padding:6px 14px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px">🕘 History</button>
+</div>
+<div id="aiHistoryList" style="display:none;max-height:170px;overflow-y:auto;background:white;border-bottom:1px solid #e2e8f0;padding:6px"></div>
     <!-- فورم المسؤول -->
     <div id="adminForm" style="display: none; padding: 12px; background-color: #ffffff; flex-direction: column; gap: 8px; border-bottom: 1px solid #e2e8f0;">
         <h4 style="color: #075E54; margin-bottom: 2px; font-size: 13px; text-align: right;">📝 اكتب طلبك أو مشكلتك للمسؤول:</h4>
