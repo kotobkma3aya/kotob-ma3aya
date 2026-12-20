@@ -826,6 +826,7 @@ function sendAIMessage(){
         return;
       } else {
         addAIMsg(reply, false);
+       pendingImage = null;
       }
     })
     .catch(function(e){
