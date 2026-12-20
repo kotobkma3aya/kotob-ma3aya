@@ -938,6 +938,22 @@ if(!ex.titled) generateAITitle(first.textContent.trim(), currentChatId);
   renderHistory();
 }
 function renderHistory(){
+ var titleRequests = {};
+function generateAITitle(text, id){
+  if(titleRequests[id] || !text) return;
+  titleRequests[id] = true;
+  fetch('https://muddy-dawn-8ccd.kotobkma3aya.workers.dev/', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({q:'اعمل عنوان قصير جدا من 3 ل5 كلمات بس لشات اول سؤال فيه هو اللي جاي، رد بالعنوان بس من غير علامات تنصيص ومن غير شرح: ' + text})
+  })
+  .then(function(r){ return r.text(); })
+  .then(function(t){
+    var c = aiChats.find(function(x){ return x.id == id; });
+    if(c && t.trim()){ c.title = t.trim().replace(/["'«»]/g,'').slice(0,40); c.titled = true;
+      localStorage.setItem('aiChats', JSON.stringify(aiChats)); renderHistory(); }
+  })
+  .catch(function(){});
+}
   var list = document.getElementById('aiHistoryList');
   list.innerHTML = '';
   if(!aiChats.length){ list.textContent = 'لسه مفيش شاتات قديمة'; return; }
