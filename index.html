@@ -937,7 +937,6 @@ if(!ex.titled) generateAITitle(first.textContent.trim(), currentChatId);
   try{ localStorage.setItem('aiChats', JSON.stringify(aiChats)); }catch(e){}
   renderHistory();
 }
-function renderHistory(){
  var titleRequests = {};
 function generateAITitle(text, id){
   if(titleRequests[id] || !text) return;
@@ -954,7 +953,7 @@ function generateAITitle(text, id){
   })
   .catch(function(){});
 }
-  var list = document.getElementById('aiHistoryList');
+ function renderHistory(){
   list.innerHTML = '';
   if(!aiChats.length){ list.textContent = 'لسه مفيش شاتات قديمة'; return; }
   aiChats.forEach(function(c){
