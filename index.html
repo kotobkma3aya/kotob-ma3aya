@@ -954,6 +954,7 @@ function generateAITitle(text, id){
   .catch(function(){});
 }
  function renderHistory(){
+  var list = document.getElementById('aiHistoryList');
   list.innerHTML = '';
   if(!aiChats.length){ list.textContent = 'لسه مفيش شاتات قديمة'; return; }
   aiChats.forEach(function(c){
