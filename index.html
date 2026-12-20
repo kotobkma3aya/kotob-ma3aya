@@ -931,8 +931,9 @@ function saveCurrentChat(){
   clone.querySelectorAll('img').forEach(function(im){ im.replaceWith(document.createTextNode('📷')); });
   var title = first.textContent.trim().slice(0, 35) || 'شات جديد';
   var ex = aiChats.find(function(c){ return c.id == currentChatId; });
-  if(ex){ ex.title = title; ex.html = clone.innerHTML; }
-  else aiChats.unshift({id: currentChatId, title: title, html: clone.innerHTML});
+  if(ex){ if(!ex.titled) ex.title = title; ex.html = clone.innerHTML; }
+else { ex = {id: currentChatId, title: title, html: clone.innerHTML}; aiChats.unshift(ex); }
+if(!ex.titled) generateAITitle(first.textContent.trim(), currentChatId);
   try{ localStorage.setItem('aiChats', JSON.stringify(aiChats)); }catch(e){}
   renderHistory();
 }
