@@ -644,7 +644,9 @@ function toggleAIChat(){
   w.style.display = (w.style.display === 'flex' || w.style.display === 'block') ? 'none' : 'flex';
 }
 </script>
-<div id="ktbk-box">
+<button id="ktbk-btn" style="position:fixed;bottom:20px;left:20px;width:60px;height:60px;border-radius:50%;border:none;background:#1976d2;color:white;font-size:28px;cursor:pointer;z-index:99998;box-shadow:0 4px 15px rgba(0,0,0,0.3);">📚</button>
+
+<div id="ktbk-box" style="display:none;">
 <div id="ktbk-head">روابط كتبك معايا 📚 <span id="ktbk-x" style="cursor:pointer">✖</span></div>
   <div id="ktbk-msgs"></div>
   <div id="ktbk-in">
@@ -702,7 +704,6 @@ function reply(q){
   if(qq.includes('موقع')) return '🌐 موقعنا:' + linkBtn('افتح الموقع', LINKS.site);
   return WELCOME;
 }
-</script>
 function addMsg(html, isUser){
   const msgsBox = document.getElementById('ktbk-msgs');
   const d = document.createElement('div');
@@ -752,7 +753,6 @@ function buildBooks(){
     }
   });
 }
-buildBooks();
 function findBooks(text){
   text = text.toLowerCase();
   var filtered = books.filter(function(b){
@@ -835,20 +835,20 @@ function sendAIMessage(){
       if(!r.ok) throw new Error('server busy');
       return r.text();
     })
-    .then(function(reply){
-      if(box.lastChild) box.removeChild(box.lastChild);
-      if(reply.includes('status') && reply.includes('503')){
+    .then(function(replyText){
+      if(box && box.lastChild) box.removeChild(box.lastChild);
+      if(replyText.includes('status') && replyText.includes('503')){
         if(attempt < 2){ tryAI(attempt + 1); return; }
         addAIMsg('معلش ضغط شوية، جرب تاني', false);
         return;
       } else {
-        addAIMsg(reply, false);
+        addAIMsg(replyText, false);
        pendingImage = null;
       }
     })
     .catch(function(e){
       if(attempt < 2){ setTimeout(function(){ tryAI(attempt + 1); }, 1000); return; }
-      if(box.lastChild) box.removeChild(box.lastChild);
+      if(box && box.lastChild) box.removeChild(box.lastChild);
       addAIMsg('معلش ضغط شوية، جرب تاني', false);
     });
   }
@@ -938,6 +938,7 @@ var currentChatId = localStorage.getItem('aiCurrentChat') || (Date.now() + '');
 localStorage.setItem('aiCurrentChat', currentChatId);
 function saveCurrentChat(){
   var body = document.getElementById('aiChatBody');
+  if(!body) return;
   var first = body.querySelector('.ai-msg.user');
   if(!first) return;
   var clone = body.cloneNode(true);
@@ -968,6 +969,7 @@ function generateAITitle(text, id){
 }
  function renderHistory(){
   var list = document.getElementById('aiHistoryList');
+  if(!list) return;
   list.innerHTML = '';
   if(!aiChats.length){ list.textContent = 'لسه مفيش شاتات قديمة'; return; }
   aiChats.forEach(function(c){
@@ -986,6 +988,7 @@ function generateAITitle(text, id){
 }
 function toggleHistory(){
   var list = document.getElementById('aiHistoryList');
+  if(!list) return;
   renderHistory();
   list.style.display = list.style.display == 'none' ? 'block' : 'none';
 }
@@ -993,8 +996,10 @@ function newAIChat(){
   saveCurrentChat();
   currentChatId = Date.now() + '';
   localStorage.setItem('aiCurrentChat', currentChatId);
-  document.getElementById('aiChatBody').innerHTML = '<div class="ai-msg bot">يا هلا بيك 👋 ده شات جديد، اسألني عن أي حاجة</div>';
-  document.getElementById('aiHistoryList').style.display = 'none';
+  var body = document.getElementById('aiChatBody');
+  if(body) body.innerHTML = '<div class="ai-msg bot">يا هلا بيك 👋 ده شات جديد، اسألني عن أي حاجة</div>';
+  var list = document.getElementById('aiHistoryList');
+  if(list) list.style.display = 'none';
 }
 function openAIChat(id){
   saveCurrentChat();
@@ -1002,8 +1007,10 @@ function openAIChat(id){
   if(!c) return;
   currentChatId = id;
   localStorage.setItem('aiCurrentChat', id);
-  document.getElementById('aiChatBody').innerHTML = c.html;
-  document.getElementById('aiHistoryList').style.display = 'none';
+  var body = document.getElementById('aiChatBody');
+  if(body) body.innerHTML = c.html;
+  var list = document.getElementById('aiHistoryList');
+  if(list) list.style.display = 'none';
 }
 function deleteAIChat(id){
   aiChats = aiChats.filter(function(c){ return c.id != id; });
@@ -1011,13 +1018,6 @@ function deleteAIChat(id){
   if(id == currentChatId) newAIChat();
   renderHistory();
 }
-(function(){
-  var saved = aiChats.find(function(c){ return c.id == currentChatId; });
-  if(saved) document.getElementById('aiChatBody').innerHTML = saved.html;
-  var timer;
-  new MutationObserver(function(){ clearTimeout(timer); timer = setTimeout(saveCurrentChat, 400); })
-    .observe(document.getElementById('aiChatBody'), {childList:true, subtree:true});
-})();
 var pendingImage = null;
 var pendingImageType = '';
 function handleFileUpload(input){
@@ -1058,6 +1058,15 @@ function hideAdminForm(){
   if(admin) admin.style.display = 'none';
 }
 document.addEventListener('DOMContentLoaded', function(){
+  buildBooks();
+  var body = document.getElementById('aiChatBody');
+  if(body){
+    var saved = aiChats.find(function(c){ return c.id == currentChatId; });
+    if(saved) body.innerHTML = saved.html;
+    var timer;
+    new MutationObserver(function(){ clearTimeout(timer); timer = setTimeout(saveCurrentChat, 400); })
+      .observe(body, {childList:true, subtree:true});
+  }
   var sendBtn = document.getElementById('ktbk-send');
   if(sendBtn) sendBtn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); sendMsg(); };
   var ktbkInput = document.getElementById('ktbk-input');
@@ -1065,7 +1074,12 @@ document.addEventListener('DOMContentLoaded', function(){
   var ktbkBtn = document.getElementById('ktbk-btn');
   if(ktbkBtn) ktbkBtn.onclick = function(){
     var b = document.getElementById('ktbk-box');
+    var ai = document.getElementById('ai-chat-window');
+    if(ai) ai.style.display = 'none';
     b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
+    if(b.style.display === 'flex' && !document.getElementById('ktbk-msgs').innerHTML){
+      addMsg(reply('اهلا'), false);
+    }
   };
   var ktbkX = document.getElementById('ktbk-x');
   if(ktbkX) ktbkX.onclick = function(){ document.getElementById('ktbk-box').style.display = 'none'; };
