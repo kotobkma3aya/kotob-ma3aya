@@ -934,6 +934,13 @@ var isRecording = false;
  var aiChats = JSON.parse(localStorage.getItem('aiChats') || '[]');
 var currentChatId = localStorage.getItem('aiCurrentChat') || (Date.now() + '');
 localStorage.setItem('aiCurrentChat', currentChatId);
+ aiChats.forEach(function(c){
+  if(c.title && (c.title.includes('error') || c.title.includes('503') || c.title.includes('code'))){
+    c.title = 'شات قديم';
+    c.titled = true;
+  }
+});
+localStorage.setItem('aiChats', JSON.stringify(aiChats));
 function saveCurrentChat(){
   var body = document.getElementById('aiChatBody');
   if(!body) return;
