@@ -968,6 +968,7 @@ function generateAITitle(text, id){
    .then(function(t){
     if(!t || t.includes('error') || t.includes('503') || t.includes('code')) return;
     var c = aiChats.find(function(x){ return x.id == id; });
+    if(!t || t.includes('error') || t.includes('503') || t.includes('code')) return;
     if(c && t.trim()){ c.title = t.trim().replace(/["'«»]/g,'').slice(0,40); c.titled = true;
       localStorage.setItem('aiChats', JSON.stringify(aiChats)); renderHistory(); }
   })
