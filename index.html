@@ -962,7 +962,7 @@ function generateAITitle(text, id){
   titleRequests[id] = true;
   fetch('https://muddy-dawn-8ccd.kotobkma3aya.workers.dev/', {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({q:'اعمل عنوان قصير جدا من 3 ل5 كلمات بس لشات اول سؤال فيه هو اللي جاي، رد بالعنوان بس من غير علامات تنصيص ومن غير شرح: ' + text})
+       body: JSON.stringify({q:'انت بتسمي شاتات. اقرا اول رسالة من المستخدم وافهم هو عايز ايه او بيتكلم عن ايه، واعمل عنوان قصير من كلمتين ل4 كلمات يوصف موضوع الشات او قصد المستخدم، مش يوصف الرسالة نفسها. متردش على الرسالة ومتسلمش ومتكتبش جملة كاملة، العنوان بس من غير علامات تنصيص ومن غير شرح. اول رسالة هي: ' + text})
   })
   .then(function(r){ return r.text(); })
    .then(function(t){
