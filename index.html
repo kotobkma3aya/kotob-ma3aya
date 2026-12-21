@@ -657,11 +657,17 @@ function toggleAIChat(){
 const LINKS = {
   youtube: 'https://www.youtube.com/@kotobma3aya',
   youtube_sub: 'https://www.youtube.com/@kotobma3aya?sub_confirmation=1',
-  whatsapp: 'https://chat.whatsapp.com/G017CD9YyCv8ygNaRcBX6A',
+  whatsapp: 'https://chat.whatsapp.com/G017CD9YyCv8ygNaRcBX6A?s=cl&p=a&iam=2',
+  whatsapp_community: 'https://chat.whatsapp.com/HqN9H9mZj9HKrJnZsMZzBM',
+  whatsapp_talk: 'https://chat.whatsapp.com/FNSkTeGrzBXEEyI1h3lPmz?s=cl&p=a&iam=2',
+  whatsapp_channel: 'https://whatsapp.com/channel/0029Vb8X0eK7oQhUmiGbEO3C',
   telegram: 'https://t.me/kotobakma3aya',
+  telegram_community: 'https://t.me/kotobkma3aya',
+  telegram_request_group: 'https://t.me/+u9xpYQEPHwM1MDA0',
+  summary_bot: 'https://t.me/kotobak_maaya_talkhes_bot',
   support: 'https://t.me/MohamedHelpDesk_bot',
   request: 'https://t.me/KotobkMaya_bot',
-  site: 'https://mohamedkarim08.github.io/kotob-ma3aya/',
+  site: 'https://kotobkma3aya.github.io/kotob-ma3aya/',
   eltzam: 'https://forms.gle/8zpk6oc6i454zzTx5',
   abakira: 'https://forms.gle/J3zZKF4ULA9JYtLQ8',
   zaka2: 'https://forms.gle/ZPHV5S1JfAaAfnEW9',
@@ -671,8 +677,14 @@ const LINKS = {
 function linkBtn(text, url){ return `<a class="ktbk-link" href="${url}" target="_blank">${text} 🔗</a>`; }
 function reply(q){
   let qq = q.toLowerCase();
-  const WELCOME = 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / تليجرام / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب';
+  const WELCOME = 'أهلا بيك في كتبك معايا! 😊💙<br>اكتب: يوتيوب / واتس / مجتمع واتس / تليجرام / مجتمع تليجرام / لينكات / امتحان / التزام / عباقرة / ذكاء / دعم / طلب كتاب / تلخيص';
   if(qq.includes('اهلا') || qq.includes('أهلا') || qq.includes('السلام') || qq.includes('هاي') || qq.includes('ازيك') || qq.includes('سلام') || qq.includes('بتعمل') || qq.includes('بتقدم') || qq.includes('بتسوي') || qq.includes('ايه ده') || qq.includes('مميزات') || qq.includes('تقدر') || qq.includes('بتفيد')) return WELCOME;
+  if(qq.includes('لينكات') || qq.includes('روابط') || qq.includes('كل حاجة')) return '<b>📚 كل لينكات كتبك معايا:</b>' + linkBtn('🌐 الموقع الرئيسي', LINKS.site) + linkBtn('📢 قناة التليجرام', LINKS.telegram) + linkBtn('👥 مجتمع التليجرام', LINKS.telegram_community) + linkBtn('🤖 بوت طلب الكتب', LINKS.request) + linkBtn('📩 جروب ابعت طلبك', LINKS.telegram_request_group) + linkBtn('🛎️ بوت خدمة العملاء', LINKS.support) + linkBtn('📝 بوت التلخيصات', LINKS.summary_bot) + linkBtn('💬 واتساب كتبك معايا', LINKS.whatsapp) + linkBtn('👥 مجتمع الواتساب', LINKS.whatsapp_community) + linkBtn('🗣️ جروب التواصل', LINKS.whatsapp_talk) + linkBtn('📣 قناة الواتساب', LINKS.whatsapp_channel);
+  if(qq.includes('مجتمع') && qq.includes('واتس')) return '👥 <b>مجتمع الواتساب:</b>' + linkBtn('ادخل مجتمع الواتساب', LINKS.whatsapp_community) + linkBtn('🗣️ جروب التواصل في المجتمع', LINKS.whatsapp_talk);
+  if(qq.includes('مجتمع') && (qq.includes('تليجرام') || qq.includes('تلجرام'))) return '👥 <b>مجتمع التليجرام:</b>' + linkBtn('ادخل مجتمع التليجرام', LINKS.telegram_community);
+  if(qq.includes('قناة') && qq.includes('واتس')) return '📣 قناة الواتساب:' + linkBtn('افتح قناة الواتساب', LINKS.whatsapp_channel);
+  if(qq.includes('تلخيص')) return '📝 بوت التلخيصات:' + linkBtn('افتح بوت التلخيصات', LINKS.summary_bot);
+  if(qq.includes('ابعت طلبك')) return '📩 جروب ابعت طلبك:' + linkBtn('ادخل الجروب', LINKS.telegram_request_group);
   if(qq.includes('التزام')) return '📝 فورم الالتزام 👇' + linkBtn('ادخل فورم الالتزام', LINKS.eltzam);
   if(qq.includes('عباقرة') || qq.includes('عبقري') || qq.includes('تحدي')) return '🧠🔥 <b>تحدي العباقرة</b><br>السؤال عليه 10 درجات، واللي يحله ياخد شهادة "عبقري كتبك معايا" باسمه' + linkBtn('ادخل تحدي العباقرة', LINKS.abakira);
   if(qq.includes('رابعة') || qq.includes('ابتدائي')) return '🧠 <b>اختبار ذكاء - رابعة ابتدائي</b><br>5 أسئلة، اللي يجيب 5/5 ياخد شهادة' + linkBtn('ادخل اختبار رابعة ابتدائي', LINKS.zaka2_4);
@@ -683,13 +695,14 @@ function reply(q){
     return '<b>📝 امتحانات مستر محمد:</b>' + linkBtn('📚 KG1 انجليزي', LINKS.kg1) + linkBtn('🧠🔥 تحدي العباقرة', LINKS.abakira) + linkBtn('🧠 تانية إعدادي', LINKS.zaka2) + linkBtn('🧠 رابعة ابتدائي', LINKS.zaka2_4);
   }
   if(qq.includes('يوتيوب')) return '🎥 قناة اليوتيوب:' + linkBtn('افتح اليوتيوب', LINKS.youtube);
-  if(qq.includes('واتس')) return '💚 قناة الواتساب:' + linkBtn('افتح الواتساب', LINKS.whatsapp);
-  if(qq.includes('تليجرام') || qq.includes('تلجرام')) return '✈️ قناة التليجرام:' + linkBtn('افتح التليجرام', LINKS.telegram);
-  if(qq.includes('دعم')) return '💬 بوت الدعم الفني:' + linkBtn('افتح بوت الدعم', LINKS.support);
-  if(qq.includes('طلب') || qq.includes('كتاب') || qq.includes('بوت')) return '📚 بوت طلب الكتب:' + linkBtn('افتح بوت طلب الكتب', LINKS.request);
+  if(qq.includes('واتس')) return '💚 واتساب كتبك معايا:' + linkBtn('افتح الواتساب', LINKS.whatsapp) + linkBtn('👥 مجتمع الواتساب', LINKS.whatsapp_community) + linkBtn('📣 قناة الواتساب', LINKS.whatsapp_channel);
+  if(qq.includes('تليجرام') || qq.includes('تلجرام')) return '✈️ تليجرام كتبك معايا:' + linkBtn('📢 قناة التليجرام', LINKS.telegram) + linkBtn('👥 مجتمع التليجرام', LINKS.telegram_community);
+  if(qq.includes('دعم') || qq.includes('خدمة العملاء')) return '💬 بوت الدعم الفني:' + linkBtn('افتح بوت الدعم', LINKS.support);
+  if(qq.includes('طلب') || qq.includes('كتاب') || qq.includes('بوت')) return '📚 بوت طلب الكتب:' + linkBtn('افتح بوت طلب الكتب', LINKS.request) + linkBtn('📩 جروب ابعت طلبك', LINKS.telegram_request_group);
   if(qq.includes('موقع')) return '🌐 موقعنا:' + linkBtn('افتح الموقع', LINKS.site);
   return WELCOME;
 }
+</script>
 function addMsg(html, isUser){
   const msgsBox = document.getElementById('ktbk-msgs');
   const d = document.createElement('div');
