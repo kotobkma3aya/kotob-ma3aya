@@ -1302,13 +1302,6 @@ function openGradeType(cardId,type){
         gradeTitle.textContent=gradeTitle.textContent.trim()+' (الترم الثاني)';
       }
       card.querySelectorAll('.book-item,.credit-notice').forEach(e=>e.remove());
-      const soon=document.createElement('div');
-      soon.className='book-item';
-      soon.innerHTML='<span class="book-name">⏳ كتب الترم الثاني قريبًا إن شاء الله</span>';
-      card.querySelectorAll('.book-item,.credit-notice').forEach(e=>e.remove());
-const term2Books={
-'p1-term2-card':[{name:'المعاصر اللغة الإنجليزية',book:'https://drive.google.com/file/d/1DqHL1XhNmaZ4iahq8OM1SpX8VV6z6B2x/view?usp=drive_link',supplement:'https://drive.google.com/file/d/1GqVSzN_B1Dlopw_QUKjHB7yj-zblmvl9/view?usp=drive_link'}]
-};
      const term2Books={
 'p1-term2-card':[{name:'المعاصر اللغة الإنجليزية',book:'https://drive.google.com/file/d/1DqHL1XhNmaZ4iahq8OM1SpX8VV6z6B2x/view?usp=drive_link',supplement:'https://drive.google.com/file/d/1GqVSzN_B1Dlopw_QUKjHB7yj-zblmvl9/view?usp=drive_link'}],
 'p2-term2-card':[{name:'المعاصر اللغة الإنجليزية',book:'https://drive.google.com/file/d/14reZTInCAIZyalV99lwdOcV2q09oAWQV/view?usp=drive_link',supplement:'https://drive.google.com/file/d/1m3RdMmTNa67h9-R2KPerf1OTNmfbiBNt/view?usp=drive_link'}]
