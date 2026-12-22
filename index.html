@@ -1339,6 +1339,8 @@ document.querySelectorAll('.dropdown-main-btn').forEach(function(btn){
 
 <script>
 function viewer(link){
+  var m = link.match(/drive\.google\.com\/file\/d\/([^\/]+)/);
+  if(m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
   return 'https://docs.google.com/viewer?url=' + encodeURIComponent(link) + '&embedded=true';
 }
 function openBook(name, bookLink, supplementLink){
