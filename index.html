@@ -1338,10 +1338,13 @@ document.querySelectorAll('.dropdown-main-btn').forEach(function(btn){
 </div>
 
 <script>
+function viewer(link){
+  return 'https://docs.google.com/viewer?url=' + encodeURIComponent(link) + '&embedded=true';
+}
 function openBook(name, bookLink, supplementLink){
   document.getElementById('modalTitle').textContent = name;
-  document.getElementById('modalBook').href = bookLink;
-  document.getElementById('modalSupplement').href = supplementLink;
+  document.getElementById('modalBook').href = viewer(bookLink);
+  document.getElementById('modalSupplement').href = viewer(supplementLink);
   document.getElementById('bookModal').style.display = 'flex';
 }
 function closeBook(){
