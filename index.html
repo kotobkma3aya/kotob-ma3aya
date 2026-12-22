@@ -108,89 +108,69 @@ body{font-family:'Cairo',sans-serif !important}
 <div class="search-container">
 <input type="text" id="searchInput" placeholder="🔍 ابحث عن أي كتاب هنا...">
 </div>
- </div>
+<div class="dropdown-nav">
+<button class="dropdown-main-btn active" id="all-stages-btn" onclick="showAllGrades()">🌐 كل المراحل</button>
+
 <div class="dropdown-container" id="primary-dropdown">
 <button class="dropdown-main-btn" onclick="toggleDropdown(event, 'primary-dropdown')">🎒 الابتدائي ▾</button>
 <div class="dropdown-menu">
-  <button onclick="toggleSubmenu(event,this)">الترم الأول ▾</button>
-  <div class="submenu" style="display:none">
-    <button onclick="toggleSubmenu(event,this)">الصف الأول الابتدائي ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p1-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p1-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p1-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الثاني الابتدائي ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الثالث الابتدائي ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p3-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p3-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p3-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الرابع الابتدائي ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p4-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p4-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p4-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الخامس الابتدائي ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p5-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p5-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p5-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف السادس الابتدائي ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p6-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p6-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p6-card','solutions')">✅ حل تقييمات</button>
-    </div>
-  </div>
+<button onclick="toggleSubmenu(event,this)">الترم الأول ▾</button>
+<div class="submenu" style="display:none">
+<button onclick="toggleSubmenu(event,this)">الصف الأول الابتدائي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p1-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p1-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p1-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الابتدائي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثالث الابتدائي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p3-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p3-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p3-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الرابع الابتدائي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p4-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p4-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p4-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الخامس الابتدائي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p5-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p5-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p5-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف السادس الابتدائي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p6-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p6-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p6-card','solutions')">✅ حل تقييمات</button></div>
+</div>
+<button onclick="toggleSubmenu(event,this)">الترم الثاني ▾</button>
+<div class="submenu" style="display:none">
+<button onclick="toggleSubmenu(event,this)">الصف الأول الابتدائي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p1-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p1-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p1-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الابتدائي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p2-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p2-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p2-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثالث الابتدائي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p3-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p3-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p3-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الرابع الابتدائي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p4-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p4-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p4-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الخامس الابتدائي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p5-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p5-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p5-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف السادس الابتدائي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('p6-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('p6-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('p6-term2-card','solutions')">✅ حل تقييمات</button></div>
+</div>
+</div>
+</div>
 
-  <button onclick="toggleSubmenu(event,this)">الترم الثاني ▾</button>
-  <div class="submenu" style="display:none">
-    <button onclick="toggleSubmenu(event,this)">الصف الأول الابتدائي (الترم الثاني) ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p1-term2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p1-term2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p1-term2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الثاني الابتدائي (الترم الثاني) ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p2-term2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p2-term2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p2-term2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الثالث الابتدائي (الترم الثاني) ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p3-term2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p3-term2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p3-term2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الرابع الابتدائي (الترم الثاني) ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p4-term2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p4-term2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p4-term2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف الخامس الابتدائي (الترم الثاني) ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p5-term2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p5-term2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p5-term2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-    <button onclick="toggleSubmenu(event,this)">الصف السادس الابتدائي (الترم الثاني) ▾</button>
-    <div class="submenu" style="display:none">
-      <button onclick="openGradeType('p6-term2-card','external')">📚 كتب خارجية</button>
-      <button onclick="openGradeType('p6-term2-card','evaluations')">📝 تقييمات</button>
-      <button onclick="openGradeType('p6-term2-card','solutions')">✅ حل تقييمات</button>
-    </div>
-  </div>
+<div class="dropdown-container" id="prep-dropdown">
+<button class="dropdown-main-btn" onclick="toggleDropdown(event, 'prep-dropdown')">📖 الإعدادي ▾</button>
+<div class="dropdown-menu">
+<button onclick="toggleSubmenu(event,this)">الترم الأول ▾</button>
+<div class="submenu" style="display:none">
+<button onclick="toggleSubmenu(event,this)">الصف الأول الإعدادي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('grade1-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('grade1-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('grade1-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الإعدادي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('grade2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('grade2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('grade2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثالث الإعدادي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('grade3-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('grade3-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('grade3-card','solutions')">✅ حل تقييمات</button></div>
+</div>
+<button onclick="toggleSubmenu(event,this)">الترم الثاني ▾</button>
+<div class="submenu" style="display:none">
+<button onclick="toggleSubmenu(event,this)">الصف الأول الإعدادي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('grade1-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('grade1-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('grade1-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الإعدادي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('grade2-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('grade2-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('grade2-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثالث الإعدادي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('grade3-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('grade3-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('grade3-term2-card','solutions')">✅ حل تقييمات</button></div>
+</div>
+</div>
+</div>
+
+<div class="dropdown-container" id="sec-dropdown">
+<button class="dropdown-main-btn" onclick="toggleDropdown(event, 'sec-dropdown')">🎓 الثانوي ▾</button>
+<div class="dropdown-menu">
+<button onclick="toggleSubmenu(event,this)">الترم الأول ▾</button>
+<div class="submenu" style="display:none">
+<button onclick="toggleSubmenu(event,this)">الصف الأول الثانوي ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec1-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec1-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec1-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الثانوي (علمي) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec2-sci-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec2-sci-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec2-sci-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الثانوي (أدبي) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec2-art-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec2-art-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec2-art-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الثانوي (بكالوريا) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec2-bac-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec2-bac-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec2-bac-card','solutions')">✅ حل تقييمات</button></div>
+</div>
+<button onclick="toggleSubmenu(event,this)">الترم الثاني ▾</button>
+<div class="submenu" style="display:none">
+<button onclick="toggleSubmenu(event,this)">الصف الأول الثانوي (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec1-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec1-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec1-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الثانوي (علمي) (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec2-sci-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec2-sci-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec2-sci-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الثانوي (أدبي) (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec2-art-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec2-art-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec2-art-term2-card','solutions')">✅ حل تقييمات</button></div>
+<button onclick="toggleSubmenu(event,this)">الصف الثاني الثانوي (بكالوريا) (الترم الثاني) ▾</button><div class="submenu" style="display:none"><button onclick="openGradeType('sec2-bac-term2-card','external')">📚 كتب خارجية</button><button onclick="openGradeType('sec2-bac-term2-card','evaluations')">📝 تقييمات</button><button onclick="openGradeType('sec2-bac-term2-card','solutions')">✅ حل تقييمات</button></div>
+</div>
+</div>
 </div>
 </div>
 <div class="stage-section" id="primary-section">
@@ -1274,7 +1254,7 @@ async function sendGateSource(){
   alert('شكرا ليك! ❤️ كمل براحتك');
 }
 </script>
- <style>
+<style>
 .submenu{padding-right:15px;background:#f5f5f5}
 .submenu button{width:100%;text-align:right}
 </style>
@@ -1288,7 +1268,6 @@ function toggleSubmenu(event,btn){
   });
   menu.style.display=isOpen?'none':'block';
 }
-
 function openGradeType(cardId,type){
   filterSpecificGrade(cardId);
   setTimeout(function(){
@@ -1306,25 +1285,30 @@ function openGradeType(cardId,type){
     });
   },100);
 }
-
-// قسم الترم الثاني تحت خالص
 (function(){
-  const oldSection=document.getElementById('primary-section');
-  if(!oldSection || document.getElementById('primary-section-term2')) return;
-  const term2=oldSection.cloneNode(true);
-  term2.id='primary-section-term2';
-  term2.querySelector('.section-title').textContent='🎒 المرحلة الابتدائية (الترم الثاني)';
-  term2.querySelectorAll('.grade-card').forEach(function(card,i){
-    card.id='p'+(i+1)+'-term2-card';
-    const title=card.querySelector('.grade-title');
-    title.textContent=title.textContent.trim()+' (الترم الثاني)';
-    card.querySelectorAll('.book-item,.credit-notice').forEach(e=>e.remove());
-    const soon=document.createElement('div');
-    soon.className='book-item';
-    soon.innerHTML='<span class="book-name">⏳ كتب الترم الثاني قريبًا إن شاء الله</span>';
-    card.appendChild(soon);
+  ['p1-card','grade1-card','sec1-card'].forEach(function(firstId){
+    const firstCard=document.getElementById(firstId);
+    if(!firstCard) return;
+    const oldSection=firstCard.closest('.stage-section');
+    if(!oldSection || document.getElementById(oldSection.id+'-term2')) return;
+    const term2=oldSection.cloneNode(true);
+    term2.id=(oldSection.id||firstId)+'-term2';
+    const title=term2.querySelector('.section-title');
+    if(title) title.textContent=title.textContent.replace(/\(.*?\)/,'').trim()+' (الترم الثاني)';
+    term2.querySelectorAll('.grade-card').forEach(function(card){
+      if(card.id) card.id=card.id.replace('-card','-term2-card');
+      const gradeTitle=card.querySelector('.grade-title');
+      if(gradeTitle && !gradeTitle.textContent.includes('الترم الثاني')){
+        gradeTitle.textContent=gradeTitle.textContent.trim()+' (الترم الثاني)';
+      }
+      card.querySelectorAll('.book-item,.credit-notice').forEach(e=>e.remove());
+      const soon=document.createElement('div');
+      soon.className='book-item';
+      soon.innerHTML='<span class="book-name">⏳ كتب الترم الثاني قريبًا إن شاء الله</span>';
+      card.appendChild(soon);
+    });
+    oldSection.parentNode.appendChild(term2);
   });
-  oldSection.parentNode.appendChild(term2);
 })();
 </script>
 </body>
