@@ -1305,11 +1305,26 @@ function openGradeType(cardId,type){
       const soon=document.createElement('div');
       soon.className='book-item';
       soon.innerHTML='<span class="book-name">⏳ كتب الترم الثاني قريبًا إن شاء الله</span>';
-      card.appendChild(soon);
-    });
-    oldSection.parentNode.appendChild(term2);
-  });
-})();
+      card.querySelectorAll('.book-item,.credit-notice').forEach(e=>e.remove());
+const term2Books={
+'p1-term2-card':[{name:'المعاصر اللغة الإنجليزية',book:'https://drive.google.com/file/d/1DqHL1XhNmaZ4iahq8OM1SpX8VV6z6B2x/view?usp=drive_link',supplement:'https://drive.google.com/file/d/1GqVSzN_B1Dlopw_QUKjHB7yj-zblmvl9/view?usp=drive_link'}]
+};
+const books=term2Books[card.id];
+if(books){
+books.forEach(function(b){
+const item=document.createElement('div');
+item.className='book-item';
+item.innerHTML='<span class="book-name" style="cursor:pointer">'+b.name+'</span><div class="actions-group"><button class="download-btn">فتح</button></div>';
+item.querySelector('.book-name').onclick=function(){openBook(b.name,b.book,b.supplement);};
+item.querySelector('.download-btn').onclick=function(){openBook(b.name,b.book,b.supplement);};
+card.appendChild(item);
+});
+}else{
+const soon=document.createElement('div');
+soon.className='book-item';
+soon.innerHTML='<span class="book-name">⏳ كتب الترم الثاني قريبًا إن شاء الله</span>';
+card.appendChild(soon);
+}
 </script>
  <style>
 .dropdown-main-btn.active{
