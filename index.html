@@ -1220,5 +1220,103 @@ async function sendGateSource(){
   alert('شكرا ليك! ❤️ كمل براحتك');
 }
 </script>
+ <style>
+.term-btns,.type-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+.term-btns button,.type-btns button{padding:12px 20px;border:0;border-radius:12px;cursor:pointer;font-weight:bold;font-size:16px}
+.grade-title{cursor:pointer}
+</style>
+
+<script>
+(function(){
+  const oldSection=document.getElementById('primary-section');
+  if(!oldSection) return;
+
+  // عمل نسخة الترم التاني تحت خالص
+  const term2=oldSection.cloneNode(true);
+  term2.id='primary-section-term2';
+  term2.querySelector('.section-title').textContent='🎒 المرحلة الابتدائية (الترم الثاني)';
+  term2.querySelectorAll('.grade-card').forEach(function(card,i){
+    card.id='p'+(i+1)+'-term2-card';
+    const title=card.querySelector('.grade-title');
+    title.textContent=title.textContent.trim()+' (الترم الثاني)';
+    card.querySelectorAll('.book-item,.credit-notice').forEach(e=>e.remove());
+    const soon=document.createElement('div');
+    soon.className='book-item';
+    soon.innerHTML='<span class="book-name">⏳ كتب الترم الثاني قريبًا إن شاء الله</span>';
+    card.appendChild(soon);
+  });
+  oldSection.parentNode.appendChild(term2);
+
+  function setup(section,isTerm2){
+    const container=section.querySelector('.grades-container');
+    const cards=[...section.querySelectorAll('.grade-card')];
+
+    const termBtns=document.createElement('div');
+    termBtns.className='term-btns';
+    termBtns.innerHTML='<button type="button">الترم الأول</button><button type="button">الترم الثاني</button>';
+    section.querySelector('.section-title').after(termBtns);
+
+    container.style.display='none';
+
+    termBtns.children[0].onclick=function(){
+      if(isTerm2){ oldSection.scrollIntoView({behavior:'smooth'}); }
+      else{ container.style.display=''; showGrades(); }
+    };
+    termBtns.children[1].onclick=function(){
+      if(isTerm2){ container.style.display=''; showGrades(); }
+      else{ term2.scrollIntoView({behavior:'smooth'}); }
+    };
+
+    function showGrades(){
+      cards.forEach(function(card){
+        card.style.display='';
+        [...card.children].forEach(function(el){
+          el.style.display=el.classList.contains('grade-title')?'':'none';
+        });
+        let old=card.querySelector('.type-btns');
+        if(old) old.remove();
+      });
+    }
+
+    cards.forEach(function(card){
+      const title=card.querySelector('.grade-title');
+      title.onclick=function(){
+        cards.forEach(c=>c.style.display=(c===card?'':'none'));
+        if(card.querySelector('.type-btns')) return;
+
+        const typeBtns=document.createElement('div');
+        typeBtns.className='type-btns';
+        typeBtns.innerHTML=
+          '<button type="button">📚 كتب خارجية</button>'+
+          '<button type="button">📝 تقييمات</button>'+
+          '<button type="button">✅ حل تقييمات</button>'+
+          '<button type="button">↩️ رجوع للصفوف</button>';
+        title.after(typeBtns);
+
+        function filter(type){
+          card.querySelectorAll('.book-item').forEach(function(item){
+            const name=item.querySelector('.book-name')?.textContent||'';
+            let itemType='external';
+            if(name.includes('حل')) itemType='solutions';
+            else if(name.includes('تقييمات')) itemType='evaluations';
+            item.style.display=(itemType===type || name.includes('قريبًا'))?'':'none';
+          });
+          card.querySelectorAll('.credit-notice').forEach(function(el){
+            el.style.display=(type==='external')?'none':'';
+          });
+        }
+
+        typeBtns.children[0].onclick=()=>filter('external');
+        typeBtns.children[1].onclick=()=>filter('evaluations');
+        typeBtns.children[2].onclick=()=>filter('solutions');
+        typeBtns.children[3].onclick=showGrades;
+      };
+    });
+  }
+
+  setup(oldSection,false);
+  setup(term2,true);
+})();
+</script>
 </body>
 </html>
