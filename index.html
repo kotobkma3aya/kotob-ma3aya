@@ -1406,15 +1406,18 @@ s.textContent='📄 الملحق'; s.href=suppLink;
 a.textContent='✅ الإجابات'; a.href=ansLink; a.style.display='';
 document.getElementById('bookModal').style.display='flex';
 }
-const allItems=[...document.querySelectorAll('.book-item')];
-const suppItem=allItems.find(i=>i.querySelector('.book-name')?.textContent.trim().startsWith('ملحق كتاب المعاصر ماث'));
-const ansItem=allItems.find(i=>i.querySelector('.book-name')?.textContent.trim().startsWith('إجابات كتاب المعاصر ماث'));
-if(suppItem&&ansItem){
-const bookItem=[...suppItem.parentElement.querySelectorAll('.book-item')].find(i=>i.querySelector('.book-name')?.textContent.trim()==='كتاب المعاصر ماث');
-if(bookItem){
+document.querySelectorAll('.book-item').forEach(suppItem=>{
+const suppName=suppItem.querySelector('.book-name')?.textContent.trim()||'';
+if(!suppName.startsWith('ملحق كتاب المعاصر ماث'))return;
+const parent=suppItem.parentElement;
+const items=[...parent.querySelectorAll('.book-item')];
+const ansItem=items.find(i=>i.querySelector('.book-name')?.textContent.trim().startsWith('إجابات كتاب المعاصر ماث'));
+const bookItem=items.find(i=>i.querySelector('.book-name')?.textContent.trim()==='كتاب المعاصر ماث');
+if(!ansItem||!bookItem)return;
 const bookA=bookItem.querySelector('.download-btn');
 const suppA=suppItem.querySelector('.download-btn');
 const ansA=ansItem.querySelector('.download-btn');
+if(!bookA||!suppA||!ansA)return;
 const btn=document.createElement('button');
 btn.className='download-btn';
 btn.textContent='فتح';
@@ -1422,8 +1425,7 @@ btn.onclick=()=>openMath(bookA.href,suppA.href,ansA.href);
 bookA.replaceWith(btn);
 suppItem.remove();
 ansItem.remove();
-}
-}
+});
 </script>
 </body>
 </html>
