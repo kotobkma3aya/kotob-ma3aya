@@ -1369,32 +1369,40 @@ document.getElementById('bookModal').addEventListener('click', function(e){
   if(e.target === this) closeBook();
 });
 </script>
- <script>
+<script>
 function openEval(name,bookLink,solLink){
 document.getElementById('modalTitle').textContent=name;
 const b=document.getElementById('modalBook');
 const s=document.getElementById('modalSupplement');
-b.textContent='📖 كتاب التقييمات'; b.href=bookLink;
-s.textContent='✅ الحل'; s.href=solLink;
+const a=document.getElementById('modalAnswers');
+b.textContent='📖 كتاب التقييمات'; b.href=bookLink; b.style.display='';
+s.textContent='✅ الحل'; s.href=solLink; s.style.display='';
+if(a) a.style.display='none';
 document.getElementById('bookModal').style.display='flex';
 }
+function normEval(t){
+return t.replace(/^حل\s+/,'').replace('كتاب التقييمات','تقييمات')
+.replace(/\([^)]*\)/g,'').replace(/[ة]/g,'ه').replace(/ى/g,'ي')
+.split(/\s+/).map(w=>w.replace(/^ال/,'')).join(' ').trim();
+}
 document.querySelectorAll('.book-item').forEach(item=>{
-const nameEl=item.querySelector('.book-name');
-if(!nameEl) return;
-const name=nameEl.textContent.trim();
-if(!name.startsWith('حل كتاب التقييمات')) return;
-const base=name.replace(/^حل\s+/,'');
-const prev=item.previousElementSibling;
-if(!prev||!prev.classList.contains('book-item')) return;
-const prevName=prev.querySelector('.book-name');
-if(!prevName||prevName.textContent.trim()!==base) return;
-const bookA=prev.querySelector('.download-btn');
+const name=item.querySelector('.book-name')?.textContent.trim()||'';
+if(!name.startsWith('حل')) return;
+if(!name.includes('تقييمات')) return;
+const base=normEval(name);
+const parent=item.parentElement;
+const bookItem=[...parent.querySelectorAll('.book-item')].find(i=>{
+const n=i.querySelector('.book-name')?.textContent.trim()||'';
+return i!==item && !n.startsWith('حل') && normEval(n)===base;
+});
+if(!bookItem) return;
+const bookA=bookItem.querySelector('.download-btn');
 const solA=item.querySelector('.download-btn');
 if(!bookA||!solA) return;
 const btn=document.createElement('button');
 btn.className='download-btn';
 btn.textContent='فتح';
-btn.onclick=()=>openEval(base,bookA.href,solA.href);
+btn.onclick=()=>openEval(bookItem.querySelector('.book-name').textContent.trim(),bookA.href,solA.href);
 bookA.replaceWith(btn);
 item.remove();
 });
