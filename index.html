@@ -1398,5 +1398,35 @@ bookA.replaceWith(btn);
 item.remove();
 });
 </script>
+ <script>
+function openMath(bookLink,suppLink,ansLink){
+document.getElementById('modalTitle').textContent='كتاب المعاصر ماث أولى إعدادي';
+const b=document.getElementById('modalBook');
+const s=document.getElementById('modalSupplement');
+const a=document.getElementById('modalAnswers');
+b.textContent='📖 الكتاب الخارجي'; b.href=bookLink;
+s.textContent='📄 الملحق'; s.href=suppLink;
+a.textContent='✅ الإجابات'; a.href=ansLink; a.style.display='';
+document.getElementById('bookModal').style.display='flex';
+}
+const allItems=[...document.querySelectorAll('.book-item')];
+const suppItem=allItems.find(i=>i.querySelector('.book-name')?.textContent.trim().startsWith('ملحق كتاب المعاصر ماث'));
+const ansItem=allItems.find(i=>i.querySelector('.book-name')?.textContent.trim().startsWith('إجابات كتاب المعاصر ماث'));
+if(suppItem&&ansItem){
+const bookItem=[...suppItem.parentElement.querySelectorAll('.book-item')].find(i=>i.querySelector('.book-name')?.textContent.trim()==='كتاب المعاصر ماث');
+if(bookItem){
+const bookA=bookItem.querySelector('.download-btn');
+const suppA=suppItem.querySelector('.download-btn');
+const ansA=ansItem.querySelector('.download-btn');
+const btn=document.createElement('button');
+btn.className='download-btn';
+btn.textContent='فتح';
+btn.onclick=()=>openMath(bookA.href,suppA.href,ansA.href);
+bookA.replaceWith(btn);
+suppItem.remove();
+ansItem.remove();
+}
+}
+</script>
 </body>
 </html>
