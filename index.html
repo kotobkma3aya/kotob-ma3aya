@@ -1381,7 +1381,7 @@ if(a) a.style.display='none';
 document.getElementById('bookModal').style.display='flex';
 }
 function normEval(t){
-return t.replace(/^حل\s+/,'').replace('كتاب التقييمات','تقييمات')
+return t.replace(/^حل\s+/,'').replace(/كتاب\s+/g,'')
 .replace(/\([^)]*\)/g,'').replace(/[ة]/g,'ه').replace(/ى/g,'ي')
 .split(/\s+/).map(w=>w.replace(/^ال/,'')).join(' ').trim();
 }
