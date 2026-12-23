@@ -1354,8 +1354,10 @@ function viewer(link){
   return 'https://docs.google.com/viewer?url=' + encodeURIComponent(link) + '&embedded=true';
 }
 function openBook(name, bookLink, supplementLink){
-  document.getElementById('modalTitle').textContent = name;
-  document.getElementById('modalBook').href = viewer(bookLink);
+ document.getElementById('modalTitle').textContent = name;
+document.getElementById('modalBook').textContent='📖 الكتاب الخارجي';
+document.getElementById('modalSupplement').textContent='📄 الملحق';
+document.getElementById('modalBook').href = viewer(bookLink);
   document.getElementById('modalSupplement').href = viewer(supplementLink);
   document.getElementById('bookModal').style.display = 'flex';
 }
@@ -1364,6 +1366,36 @@ function closeBook(){
 }
 document.getElementById('bookModal').addEventListener('click', function(e){
   if(e.target === this) closeBook();
+});
+</script>
+ <script>
+function openEval(name,bookLink,solLink){
+document.getElementById('modalTitle').textContent=name;
+const b=document.getElementById('modalBook');
+const s=document.getElementById('modalSupplement');
+b.textContent='📖 كتاب التقييمات'; b.href=bookLink;
+s.textContent='✅ الحل'; s.href=solLink;
+document.getElementById('bookModal').style.display='flex';
+}
+document.querySelectorAll('.book-item').forEach(item=>{
+const nameEl=item.querySelector('.book-name');
+if(!nameEl) return;
+const name=nameEl.textContent.trim();
+if(!name.startsWith('حل كتاب التقييمات')) return;
+const base=name.replace(/^حل\s+/,'');
+const prev=item.previousElementSibling;
+if(!prev||!prev.classList.contains('book-item')) return;
+const prevName=prev.querySelector('.book-name');
+if(!prevName||prevName.textContent.trim()!==base) return;
+const bookA=prev.querySelector('.download-btn');
+const solA=item.querySelector('.download-btn');
+if(!bookA||!solA) return;
+const btn=document.createElement('button');
+btn.className='download-btn';
+btn.textContent='فتح';
+btn.onclick=()=>openEval(base,bookA.href,solA.href);
+bookA.replaceWith(btn);
+item.remove();
 });
 </script>
 </body>
