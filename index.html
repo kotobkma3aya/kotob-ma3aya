@@ -85,6 +85,30 @@ header h1{font-size:28px;margin-bottom:5px}
 #searchInput{width:90%;max-width:600px;padding:12px;border:2px solid #0284c7;border-radius:25px;text-align:center}
  *{font-family:'Cairo',sans-serif !important}
 body{font-family:'Cairo',sans-serif !important}
+ /* ===== الشكل الجديد: كتبك معايا ===== */
+:root{--green:#0b5d4e;--orange:#f97316;--cream:#fff8ec;--ink:#17352f}
+body{background:var(--cream);color:var(--ink)}
+.stage-section{max-width:1200px;margin:28px auto;padding:0 18px}
+.section-title{font-size:28px;font-weight:900;color:var(--green);margin:18px 0}
+.grades-container{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grade-card{background:#fff;border:2px solid #f1e3c8;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(11,93,78,.08)}
+.grade-title{font-size:20px;font-weight:900;background:var(--green);color:#fff;border-radius:14px;padding:12px;text-align:center;margin-bottom:14px}
+.book-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px dashed #eadfc9}
+.book-item:last-child{border-bottom:0}
+.book-name{font-weight:700;line-height:1.6}
+.actions-group{display:flex;gap:6px;flex-shrink:0}
+.download-btn{background:var(--orange);color:#fff;text-decoration:none;font-weight:900;padding:9px 16px;border-radius:999px}
+.credit-notice{background:#fff3d6;color:#8a5a00;border-radius:12px;padding:10px;margin:12px 0 4px;font-weight:700;font-size:14px;line-height:1.7}
+
+/* ===== التليفون لوحده ===== */
+@media(max-width:768px){
+  .stage-section{padding:0 12px;margin:18px auto}
+  .section-title{font-size:22px}
+  .grades-container{grid-template-columns:1fr}
+  .grade-card{border-radius:18px;padding:14px}
+  .book-item{padding:12px 2px}
+  .download-btn{padding:11px 18px}
+}
 </style>
  <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#232a6b">
