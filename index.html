@@ -109,6 +109,30 @@ body{background:var(--cream);color:var(--ink)}
   .book-item{padding:12px 2px}
   .download-btn{padding:11px 18px}
 }
+ /* ===== باقي الشكل الجديد ===== */
+*{font-family:system-ui,sans-serif}
+input[type="text"],input[type="search"]{width:min(680px,92%);display:block;margin:18px auto;padding:16px 22px;border:3px solid #0b5d4e;border-radius:999px;font-size:18px;background:#fff;color:#17352f;outline:none}
+input[type="text"]:focus,input[type="search"]:focus{border-color:#f97316}
+button{border-radius:999px;font-weight:800;cursor:pointer}
+a{transition:.2s}
+.download-btn:hover{background:#0b5d4e}
+.grade-card:hover{transform:translateY(-3px)}
+.grade-card{transition:.2s}
+@media(max-width:768px){
+  input[type="text"],input[type="search"]{font-size:16px;padding:14px 18px}
+  body{padding-bottom:76px}
+}
+#bottomNav{display:none}
+@media(max-width:768px){
+  #bottomNav{display:flex;position:fixed;bottom:0;right:0;left:0;background:#0b5d4e;z-index:9998;padding:10px 6px calc(10px + env(safe-area-inset-bottom));justify-content:space-around}
+  #bottomNav a{color:#fff;text-decoration:none;font-weight:800;font-size:13px;text-align:center}
+}
+.faq-section{max-width:900px;margin:36px auto;padding:0 18px}
+.faq-section h2{color:#0b5d4e;font-size:28px}
+.faq-section details{background:#fff;border:2px solid #f1e3c8;border-radius:16px;padding:16px 18px;margin:10px 0;font-weight:700;line-height:1.9}
+.faq-section summary{cursor:pointer;color:#17352f}
+.site-footer{background:#0b5d4e;color:#fff;text-align:center;padding:28px 18px;margin-top:40px;line-height:2}
+.site-footer a{color:#ffb26b;font-weight:800;text-decoration:none}
 </style>
  <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#232a6b">
@@ -1492,5 +1516,28 @@ suppItem.remove();
 ansItem.remove();
 });
 </script>
+<section class="faq-section">
+  <h2>04 عندك سؤال؟</h2>
+  <details><summary>كتبك معايا ده إيه؟</summary>موقع بيجمع لك كتب المدرسة والكتب الخارجية والتقييمات في مكان واحد، مجانًا.</details>
+  <details><summary>التحميل بفلوس؟</summary>لا، التحميل مجاني بالكامل.</details>
+  <details><summary>مش لاقي الكتاب، أعمل إيه؟</summary>اطلبه من بوت طلب الكتب وهنوفرهولك.</details>
+  <details><summary>الكتب دي طبعة السنة دي؟</summary>بنحدث الكتب أول بأول، ولو لقيت طبعة قديمة بلغنا.</details>
+  <details><summary>أطلب كتاب مش موجود إزاي؟</summary><a href="https://t.me/KotobkMaya_bot" target="_blank">دوس هنا واطلبه من البوت</a></details>
+</section>
+
+<footer class="site-footer">
+  <b>كتبك معايا 📚</b><br>
+  كتابك اللي بتدور عليه، هتلاقيه هنا<br>
+  <a href="https://t.me/mrmohamedbooks" target="_blank">تليجرام</a> ·
+  <a href="https://t.me/KotobkMaya_bot" target="_blank">اطلب كتاب</a> ·
+  <a href="contact.html">تواصل معنا</a>
+</footer>
+
+<nav id="bottomNav">
+  <a href="index.html">🏠<br>الرئيسية</a>
+  <a href="#primary-section">📚<br>الكتب</a>
+  <a href="https://t.me/KotobkMaya_bot" target="_blank">🤖<br>اطلب كتاب</a>
+  <a href="contact.html">📩<br>تواصل</a>
+</nav>
 </body>
 </html>
