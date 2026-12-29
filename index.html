@@ -1692,5 +1692,59 @@ document.querySelectorAll('input').forEach(inp=>{
   }
 });
 </script>
+ <script>
+/* فهرس كل صف وكل سلسلة، العدد بيتحسب لوحده */
+(function(){
+const st=document.createElement('style');
+st.textContent=`
+#indexNew{max-width:1100px;margin:24px auto;padding:0 14px;font-family:inherit}
+#indexNew h2{color:#0b5d4e;text-align:center;font-size:26px;margin:22px 0 6px}
+#indexNew p{text-align:center;color:#5b6b66;margin:0 0 14px;font-weight:700}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.idx-card{background:#fff;border:2px solid #dcebe4;border-bottom:5px solid #f97316;border-radius:18px;padding:16px 10px;text-align:center;text-decoration:none;color:#17352f;cursor:pointer}
+.idx-card b{display:block;font-size:18px;color:#0b5d4e;line-height:1.5}
+.idx-card span{color:#f97316;font-weight:900}
+.idx-card:hover{background:#fff3e4}
+`;
+document.head.appendChild(st);
+
+const sec=document.createElement('section');
+sec.id='indexNew';
+
+let grades='';
+document.querySelectorAll('.grade-card').forEach((card,i)=>{
+  if(!card.id) card.id='grade-'+i;
+  const title=card.querySelector('.grade-title')?.textContent.trim()||'صف';
+  const count=card.querySelectorAll('.book-item').length;
+  if(count) grades+=`<a class="idx-card" href="#${card.id}"><b>${title}</b><span>${count} كتاب PDF</span></a>`;
+});
+
+const seriesList=['المعاصر','سلاح التلميذ','الأضواء','الامتحان','قطر الندى','التقييمات','جيم','المتميز','العبقري','بوني','الاستاذ','الأستاذ'];
+const names=[...document.querySelectorAll('.book-name')].map(e=>e.textContent);
+let series='';
+seriesList.map(name=>({name,count:names.filter(n=>n.includes(name)).length}))
+  .filter(s=>s.count>0).sort((a,b)=>b.count-a.count)
+  .forEach(s=>{series+=`<div class="idx-card" onclick="searchSeries('${s.name}')"><b>${s.name}</b><span>${s.count} كتاب</span></div>`;});
+
+sec.innerHTML=`
+<h2>📚 كتب كل صف</h2><p>دوس على الصف وهتنزل لكتبك على طول</p>
+<div class="idx-grid">${grades}</div>
+<h2>🏆 كتب كل سلسلة</h2><p>دوس على السلسلة وهنفلترهالك في البحث</p>
+<div class="idx-grid">${series}</div>`;
+
+const hero=document.getElementById('heroNew');
+const primary=document.getElementById('primary-section');
+if(hero) hero.after(sec); else if(primary) primary.before(sec);
+
+window.searchSeries=function(name){
+  const inp=[...document.querySelectorAll('input')].find(i=>(i.placeholder||'').includes('ابحث'));
+  if(!inp) return;
+  inp.value=name;
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+  inp.dispatchEvent(new Event('keyup',{bubbles:true}));
+  inp.scrollIntoView({behavior:'smooth',block:'center'});
+};
+})();
+</script>
 </body>
 </html>
