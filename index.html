@@ -1567,5 +1567,59 @@ hero.innerHTML=`
 const primary=document.getElementById('primary-section');
 primary.parentNode.insertBefore(hero,primary);
 </script>
+ <style>
+/* عرفتنا منين */
+#sourceBox{position:fixed;bottom:18px;right:18px;z-index:9997;background:#fff8ec;border:2px solid #f1e3c8;border-radius:22px;padding:18px;width:min(330px,calc(100vw - 36px));box-shadow:0 14px 34px rgba(11,93,78,.18);color:#17352f}
+#sourceBox h3{margin:0 0 6px;color:#0b5d4e;font-size:20px}
+#sourceBox p{margin:0 0 12px;line-height:1.7;font-size:14px}
+#sourceBox .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sourceBox .opts a{background:#fff;border:2px solid #0b5d4e;color:#0b5d4e;text-decoration:none;text-align:center;font-weight:900;padding:10px 6px;border-radius:999px}
+#sourceBox .opts a:hover{background:#f97316;border-color:#f97316;color:#fff}
+#sourceClose{position:absolute;top:8px;left:10px;background:none;border:0;font-size:18px;color:#0b5d4e;cursor:pointer}
+@media(max-width:768px){#sourceBox{bottom:86px}}
+</style>
+
+<div id="sourceBox" hidden>
+  <button id="sourceClose">✕</button>
+  <h3>🤖 عرفتنا منين؟</h3>
+  <p>قولنا وصلتلنا ازاي عشان نعرف نكبر صح، دوس اختيارك وهيتبعت لنا على تليجرام.</p>
+  <div class="opts">
+    <a target="_blank" href="https://t.me/MohamedHelpDesk_bot?start=from_youtube">▶️ يوتيوب</a>
+    <a target="_blank" href="https://t.me/MohamedHelpDesk_bot?start=from_telegram">✈️ تليجرام</a>
+    <a target="_blank" href="https://t.me/MohamedHelpDesk_bot?start=from_whatsapp">💬 واتساب</a>
+    <a target="_blank" href="https://t.me/MohamedHelpDesk_bot?start=from_friend">👥 صديق</a>
+    <a target="_blank" href="https://t.me/MohamedHelpDesk_bot?start=from_google">🔍 بحث جوجل</a>
+    <a target="_blank" href="https://t.me/MohamedHelpDesk_bot?start=from_other">✨ حاجة تانية</a>
+  </div>
+</div>
+
+<script>
+/* تظهر مرة واحدة بس لكل زائر */
+const sourceBox=document.getElementById('sourceBox');
+if(!localStorage.getItem('kotobSourceDone')){
+  setTimeout(()=>sourceBox.hidden=false,4000);
+}
+function closeSource(){
+  sourceBox.hidden=true;
+  localStorage.setItem('kotobSourceDone','1');
+}
+document.getElementById('sourceClose').onclick=closeSource;
+sourceBox.querySelectorAll('a').forEach(a=>a.onclick=closeSource);
+
+/* تظبيط زرار حقوق النشر على ستايل الموقع */
+document.querySelectorAll('button').forEach(b=>{
+  if(b.textContent.includes('حقوق النشر')){
+    b.style.cssText='position:fixed;top:78px;left:12px;z-index:9999;background:#fff8ec;color:#0b5d4e;border:2px solid #f97316;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(11,93,78,.16)';
+  }
+});
+const rightsBox=document.getElementById('rightsBox');
+if(rightsBox){
+  const card=rightsBox.firstElementChild;
+  card.style.background='#fff8ec';
+  card.style.color='#17352f';
+  card.style.borderTop='6px solid #f97316';
+  card.style.borderRadius='22px';
+}
+</script>
 </body>
 </html>
