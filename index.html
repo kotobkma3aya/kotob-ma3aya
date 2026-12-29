@@ -1585,6 +1585,7 @@ primary.parentNode.insertBefore(hero,primary);
   <button id="sourceClose">✕</button>
   <h3>🤖 عرفتنا منين؟</h3>
   <p id="sourceMsg">قولنا وصلتلنا ازاي عشان نعرف نكبر صح.</p>
+ <input id="sourceName" placeholder="اسمك (اختياري)" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:2px solid #f1e3c8;border-radius:14px;font-family:inherit">
   <div class="opts" id="sourceOpts">
     <button data-source="يوتيوب">▶️ يوتيوب</button>
     <button data-source="تليجرام">✈️ تليجرام</button>
@@ -1616,7 +1617,7 @@ async function sendSource(value){
     await fetch(SOURCE_WORKER_URL,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({type:'source',text:'🤖 عرفتنا منين؟\n\nالإجابة: '+value})
+    body:JSON.stringify({type:'source',text:'🤖 عرفتنا منين؟\n\n👤 الاسم: '+(document.getElementById('sourceName').value.trim()||'مش مكتوب')+'\n📌 الإجابة: '+value+'\n🕐 الوقت: '+new Date().toLocaleString('ar-EG')})
   });
   document.getElementById('sourceOpts').hidden=true;
   document.getElementById('otherBox').hidden=true;
