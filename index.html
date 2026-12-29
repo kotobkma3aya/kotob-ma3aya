@@ -1715,7 +1715,9 @@ let grades='';
 document.querySelectorAll('.grade-card').forEach((card,i)=>{
   if(!card.id) card.id='grade-'+i;
   const title=card.querySelector('.grade-title')?.textContent.trim()||'صف';
-  const count=card.querySelectorAll('.book-item').length;
+    const realBooks=[...card.querySelectorAll('.book-item')]
+    .filter(b=>!/قريب|soon|لا توجد|فارغ/i.test(b.textContent));
+  const count=realBooks.length;
   if(count) grades+=`<a class="idx-card" href="#${card.id}"><b>${title}</b><span>${count} كتاب PDF</span></a>`;
 });
 
