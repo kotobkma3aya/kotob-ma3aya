@@ -1746,5 +1746,58 @@ window.searchSeries=function(name){
 };
 })();
 </script>
+ <script>
+/* فلترة: دوسة الصف أو السلسلة توريك هي بس */
+(function(){
+const bar=document.createElement('div');
+bar.style.cssText='display:none;max-width:1100px;margin:10px auto;padding:0 14px;text-align:center';
+bar.innerHTML=`<button id="showAllBtn" style="background:#0b5d4e;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:17px;font-weight:900;cursor:pointer">👀 عرض كل الكتب تاني</button>`;
+document.getElementById('indexNew')?.after(bar);
+
+function reset(){
+  document.querySelectorAll('.grade-card,.book-item,.stage-section,.credit-notice').forEach(e=>e.style.display='');
+  bar.style.display='none';
+}
+document.getElementById('showAllBtn').onclick=()=>{
+  reset();
+  document.getElementById('indexNew').scrollIntoView({behavior:'smooth'});
+};
+
+function finish(){
+  document.querySelectorAll('.stage-section').forEach(sec=>{
+    const any=[...sec.querySelectorAll('.grade-card')].some(c=>c.style.display!=='none');
+    sec.style.display=any?'':'none';
+  });
+  bar.style.display='block';
+  document.querySelector('.stage-section:not([style*="none"])')?.scrollIntoView({behavior:'smooth'});
+}
+
+document.querySelectorAll('#indexNew .idx-card').forEach(card=>{
+  card.addEventListener('click',function(e){
+    e.preventDefault();
+    reset();
+    const name=this.querySelector('b').textContent.trim();
+    const grade=[...document.querySelectorAll('.grade-card')]
+      .find(c=>c.querySelector('.grade-title')?.textContent.trim()===name);
+
+    if(grade){
+      document.querySelectorAll('.grade-card').forEach(c=>c.style.display=(c===grade?'':'none'));
+    }else{
+      document.querySelectorAll('.grade-card').forEach(c=>{
+        let found=false;
+        c.querySelectorAll('.book-item').forEach(item=>{
+          const match=item.querySelector('.book-name')?.textContent.includes(name);
+          item.style.display=match?'':'none';
+          if(match) found=true;
+        });
+        c.querySelectorAll('.credit-notice').forEach(n=>n.style.display='none');
+        c.style.display=found?'':'none';
+      });
+    }
+    finish();
+  });
+});
+})();
+</script>
 </body>
 </html>
