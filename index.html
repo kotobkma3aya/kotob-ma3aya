@@ -1639,5 +1639,36 @@ document.getElementById('otherSend').onclick=()=>{
   if(v) sendSource('حاجة تانية: '+v);
 };
 </script>
+ <script>
+/* تظبيط الهيدر على ستايل الموقع */
+document.querySelectorAll('h1,h2,div,section,header').forEach(el=>{
+  if(el.children.length && el.textContent.includes('مكتبة كتبك معايا') && el.textContent.includes('Mr Mohamed Books')){
+    el.style.background='#0b5d4e';
+    el.style.color='#fff';
+    el.style.borderBottom='6px solid #f97316';
+  }
+});
+
+const greenBtns=['الرئيسية','كل المراحل','الموقع الرسمي'];
+const orangeBtns=['التلخيص','قناة اليوتيوب'];
+document.querySelectorAll('a,button').forEach(el=>{
+  const t=el.textContent.trim();
+  const known=['الرئيسية','التلخيص','تواصل معنا','الموقع الرسمي','قناة التليجرام','مجتمع التليجرام','جروب الواتساب','مجتمع الواتساب','قناة الواتساب','قناة اليوتيوب','بوت الدعم الفني','بوت طلب الكتب','كل المراحل','الابتدائي','الإعدادي','الثانوي'];
+  if(!known.some(k=>t.includes(k))) return;
+  el.style.cssText+=';border-radius:999px;font-weight:900;border:2px solid #0b5d4e;background:#fff;color:#0b5d4e;padding:9px 16px;text-decoration:none';
+  if(greenBtns.some(k=>t.includes(k))){
+    el.style.background='#0b5d4e';el.style.color='#fff';
+  }
+  if(orangeBtns.some(k=>t.includes(k))){
+    el.style.background='#f97316';el.style.borderColor='#f97316';el.style.color='#fff';
+  }
+});
+
+document.querySelectorAll('input').forEach(inp=>{
+  if((inp.placeholder||'').includes('ابحث')){
+    inp.style.cssText+=';border:2px solid #0b5d4e;border-radius:999px;background:#fff8ec;color:#17352f;padding:14px 20px';
+  }
+});
+</script>
 </body>
 </html>
