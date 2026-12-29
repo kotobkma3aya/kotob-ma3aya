@@ -115,25 +115,28 @@ body{background:var(--cream);color:var(--ink)}
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </head>
 <body>
-<button onclick="document.getElementById('rightsBox').style.display='flex'" style="position:fixed;top:75px;left:12px;z-index:9999;background:#ff8a00;color:#fff;border:none;padding:10px 16px;border-radius:25px;font-size:14px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);">
+<button id="rightsBtn" onclick="document.getElementById('rightsBox').style.display='flex'">
   ⚖️ لو انت من أصحاب حقوق النشر دوس هنا
 </button>
 
 <div id="rightsBox" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#fff;color:#0f2a5c;max-width:420px;width:100%;border-radius:18px;padding:26px 22px;text-align:center;line-height:2;font-size:16px;border-top:6px solid #ff8a00;">
+  <div style="background:#fff8ec;color:#17352f;max-width:420px;width:100%;border-radius:22px;padding:26px 22px;text-align:center;line-height:2;font-size:16px;border-top:6px solid #f97316;">
     <div style="font-size:34px;">📚</div>
     <b>حقوق النشر محفوظة لأصحابها</b><br>
     كتبك معايا موقع لمساعدة الطلبة على المذاكرة بس، ومش صاحب أي كتاب معروض هنا.<br>
     لو انت صاحب حق وعايز أي حاجة تتشال، كلمنا وهنشيلها فورًا من غير نقاش.
     <br><br>
-   <a href="https://kotobkma3aya.github.io/kotob-ma3aya/contact.html" style="display:inline-block;background:#00a651;color:#fff;text-decoration:none;padding:10px 24px;border-radius:25px;font-size:15px;font-weight:bold;margin:4px;">
-  📩 تواصل معنا
-</a>
-<button onclick="document.getElementById('rightsBox').style.display='none'" style="background:#0f5cff;color:#fff;border:none;padding:10px 24px;border-radius:25px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px;">
-  فهمت ✅
-</button>
+    <a href="https://kotobkma3aya.github.io/kotob-ma3aya/contact.html" style="display:inline-block;background:#f97316;color:#fff;text-decoration:none;padding:10px 24px;border-radius:999px;font-size:15px;font-weight:bold;margin:4px;">📩 تواصل معنا</a>
+    <button onclick="document.getElementById('rightsBox').style.display='none'" style="background:#0b5d4e;color:#fff;border:none;padding:10px 24px;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px;">فهمت ✅</button>
   </div>
 </div>
+
+<style>
+#rightsBtn{position:fixed;top:75px;left:12px;z-index:9999;background:#f97316;color:#fff;border:none;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media(max-width:768px){
+  #rightsBtn{top:auto;bottom:14px;left:12px;font-size:12px;padding:9px 13px}
+}
+</style>
 <nav style="background:white; padding:15px; text-align:center;">
 <a href="index.html" style="background:#1976d2; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px; font-family:'Cairo',sans-serif;">🏠 الرئيسية</a>
 <a href="talkhis.html" style="background:#8e24aa; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px; font-family:'Cairo',sans-serif;">📚 التلخيص</a>
