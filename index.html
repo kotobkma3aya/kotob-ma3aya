@@ -1600,7 +1600,7 @@ primary.parentNode.insertBefore(hero,primary);
 </div>
 
 <script>
-const WORKER_URL='https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev';
+const SOURCE_WORKER_URL='https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev';
 const sourceBox=document.getElementById('sourceBox');
 if(!localStorage.getItem('kotobSourceDone')){
   setTimeout(()=>sourceBox.hidden=false,4000);
@@ -1612,8 +1612,8 @@ function closeSource(){
 document.getElementById('sourceClose').onclick=closeSource;
 
 async function sendSource(value){
-  document.getElementById('sourceMsg').textContent='بيتبعت...';
-  await fetch(WORKER_URL,{
+    document.getElementById('sourceMsg').textContent='بيتبعت...';
+    await fetch(SOURCE_WORKER_URL,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({type:'source',text:'🤖 عرفتنا منين؟\n\nالإجابة: '+value})
