@@ -193,7 +193,54 @@ footer a:hover,.footer a:hover{background:#f97316;border-color:#f97316}
 <h1>📚 مكتبة كتبك معايا</h1>
 <p>Mr Mohamed Books - جميع الكتب الخارجية وكتب التقييمات في مكان واحد</p>
 </header>
-<div class="social-links-bar"><a href="https://kotobkma3aya.github.io/kotob-ma3aya/" target="_blank" class="social-btn" style="background:#0284c7">🌐 الموقع الرسمي</a><a href="https://t.me/kotobakma3aya" target="_blank" class="social-btn telegram">✈️ قناة التليجرام</a><a href="https://t.me/kotobkma3aya" target="_blank" class="social-btn" style="background:#0e7ab5">👥 مجتمع التليجرام</a><a href="https://chat.whatsapp.com/G017CD9YyCv8ygNaRcBX6A?s=cl&p=a&iam=2" target="_blank" class="social-btn whatsapp">💬 جروب الواتساب</a><a href="https://chat.whatsapp.com/HqN9H9mZj9HKrJnZsMZzBM" target="_blank" class="social-btn" style="background:#128c7e">👥 مجتمع الواتساب</a><a href="https://whatsapp.com/channel/0029Vb8X0eK7oQhUmiGbEO3C" target="_blank" class="social-btn" style="background:#25d366">📢 قناة الواتساب</a><a href="https://www.youtube.com/@kotobma3aya" target="_blank" class="social-btn" style="background:#FF0000">🔴 قناة اليوتيوب</a><a href="https://t.me/MohamedHelpDesk_bot" target="_blank" class="social-btn bot">🤖 بوت الدعم الفني</a><a href="https://t.me/KotobkMaya_bot" target="_blank" class="social-btn" style="background:#f59e0b">📚 بوت طلب الكتب</a></div>
+<style>
+#ktbk-bar{position:fixed;bottom:12px;left:12px;right:12px;display:flex;gap:10px;z-index:99999}
+#ktbk-bar button{flex:1;border:0;border-radius:16px;padding:15px;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.25)}
+#linksBtn{background:#16a34a}
+#aiBtn{background:#f97316}
+#linksChat{display:none;position:fixed;bottom:78px;left:12px;right:12px;max-height:68vh;background:#e7f6ec;border-radius:20px;overflow:hidden;z-index:99999;box-shadow:0 10px 35px rgba(0,0,0,.3);direction:rtl}
+#linksHead{background:#16a34a;color:#fff;padding:15px;font-weight:bold;display:flex;justify-content:space-between}
+#linksBody{padding:14px;overflow:auto;max-height:55vh}
+.msg{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;line-height:1.8}
+.link{display:block;background:#dcfce7;color:#14532d;text-decoration:none;padding:12px;border-radius:12px;margin:8px 0;font-weight:bold;text-align:center}
+</style>
+
+<div id="linksChat">
+  <div id="linksHead"><span>🔗 روابطنا | كتبك معايا</span><span onclick="toggleLinks()" style="cursor:pointer">✖</span></div>
+  <div id="linksBody">
+    <div class="msg">أهلًا بيك 👋<br>اختار الرابط اللي عايزه:</div>
+    <div class="msg">
+      <a class="link" href="https://kotobkma3aya.github.io/kotob-ma3aya/" target="_blank">🌐 الموقع الرئيسي</a>
+      <a class="link" href="https://www.youtube.com/@kotobma3aya" target="_blank">🎥 قناة اليوتيوب</a>
+      <a class="link" href="https://t.me/kotobakma3aya" target="_blank">✈️ قناة التليجرام</a>
+      <a class="link" href="https://t.me/kotobkma3aya" target="_blank">👥 مجتمع التليجرام</a>
+      <a class="link" href="https://t.me/+u9xpYQEPHwM1MDA0" target="_blank">📩 جروب ابعت طلبك</a>
+      <a class="link" href="https://chat.whatsapp.com/G017CD9YyCv8ygNaRcBX6A?s=cl&p=a&iam=2" target="_blank">💚 واتساب كتبك معايا</a>
+      <a class="link" href="https://chat.whatsapp.com/GAEWzmguKQl0RqTwrL4veK" target="_blank">👥 مجتمع الواتساب</a>
+      <a class="link" href="https://chat.whatsapp.com/FNSkTeGrzBXEEyI1h3lPmz?s=cl&p=a&iam=2" target="_blank">🗣️ جروب التواصل</a>
+      <a class="link" href="https://whatsapp.com/channel/0029Vb8X0eK7oQhUmiGbEO3C" target="_blank">📣 قناة الواتساب</a>
+      <a class="link" href="https://t.me/KotobkMaya_bot" target="_blank">🤖 بوت طلب الكتب</a>
+      <a class="link" href="https://t.me/MohamedHelpDesk_bot" target="_blank">🛎️ بوت خدمة العملاء</a>
+      <a class="link" href="https://t.me/kotobak_maaya_talkhes_bot" target="_blank">📝 بوت التلخيصات</a>
+    </div>
+  </div>
+</div>
+
+<div id="ktbk-bar">
+  <button id="linksBtn" onclick="toggleLinks()">🔗 روابطنا</button>
+  <button id="aiBtn" onclick="openAI()">🤖 اسأل الـ AI</button>
+</div>
+
+<script>
+function toggleLinks(){
+  var c=document.getElementById('linksChat');
+  c.style.display=c.style.display==='block'?'none':'block';
+}
+function openAI(){
+  document.getElementById('linksChat').style.display='none';
+  if(typeof toggleAIChat==='function') toggleAIChat();
+}
+</script>
 <div class="search-container">
 <input type="text" id="searchInput" placeholder="🔍 ابحث عن أي كتاب هنا...">
 </div>
