@@ -1,11 +1,15 @@
 {
   "name": "كتبك معايا",
   "short_name": "كتبك معايا",
+  "id": "/kotob-ma3aya/",
+  "description": "كتبك معايا - كل الكتب الخارجية للمرحلة الابتدائية في مكان واحد، حمّل كتابك بضغطة واحدة",
   "start_url": "/kotob-ma3aya/?app=1.1.0",
   "scope": "/kotob-ma3aya/",
   "display": "standalone",
+  "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
+  "categories": ["education", "books"],
   "background_color": "#fff8ec",
   "theme_color": "#0b5d4e",
   "icons": [
