@@ -235,7 +235,24 @@ body{padding-bottom:190px!important}
 
 <script>
 function toggleLinks(){var c=document.getElementById('linksChat');c.style.display=c.style.display==='block'?'none':'block';}
-function openAI(){document.getElementById('linksChat').style.display='none';if(typeof toggleAIChat==='function')toggleAIChat();}
+function openAI(){
+  document.getElementById('linksChat').style.display='none';
+  if(typeof toggleAIChat==='function') toggleAIChat();
+  var w=document.getElementById('ai-chat-window');
+  if(w){
+    w.style.setProperty('position','fixed','important');
+    w.style.setProperty('bottom','78px','important');
+    w.style.setProperty('left','50%','important');
+    w.style.setProperty('right','auto','important');
+    w.style.setProperty('transform','translateX(-50%)','important');
+    w.style.setProperty('width','calc(100% - 24px)','important');
+    w.style.setProperty('max-width','460px','important');
+    w.style.setProperty('height','68vh','important');
+    w.style.setProperty('border-radius','20px','important');
+    w.style.setProperty('overflow','hidden','important');
+    w.style.setProperty('z-index','99998','important');
+  }
+}
 </script>
 <div class="search-container">
 <input type="text" id="searchInput" placeholder="🔍 ابحث عن أي كتاب هنا...">
