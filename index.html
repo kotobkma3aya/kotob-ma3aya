@@ -235,8 +235,9 @@ body{padding-bottom:190px!important}
 html:not(.new110) body{padding-bottom:24px!important}
 html:not(.new110) #heroNew,html:not(.new110) #indexNew{display:none!important}
 html.new110 #bottomNav{display:none!important}
-html.new110 #rightsBtn{display:none!important}
+html.new110 #rightsBtn{top:auto!important;bottom:86px!important;left:14px!important}
 html.new110 header,html.new110 nav,html.new110 #ai-fab{display:none!important}
+[id$="-term2-card"]{display:none!important}
 </style>
 
 <div id="linksChat">
@@ -1897,6 +1898,13 @@ document.querySelectorAll('#indexNew .idx-card').forEach(card=>{
   });
 });
 })();
+</script>
+<script>
+if(new Date() >= new Date('2027-01-23')){
+  document.querySelectorAll('[id$="-term2-card"]').forEach(e=>{
+    e.style.setProperty('display','block','important');
+  });
+}
 </script>
 </body>
 </html>
