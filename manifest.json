@@ -19,6 +19,29 @@
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
+  "shortcuts": [
+    {
+      "name": "اختار صفك",
+      "short_name": "اختار صفك",
+      "description": "اختار الصف الدراسي وحمّل كتبك",
+      "url": "/kotob-ma3aya/#primary-section",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "تواصل معنا",
+      "short_name": "تواصل معنا",
+      "description": "ابعت لنا رسالة",
+      "url": "/kotob-ma3aya/contact.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "حمل التطبيق",
+      "short_name": "حمل التطبيق",
+      "description": "طريقة تثبيت التطبيق على الموبايل",
+      "url": "/kotob-ma3aya/download.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "screenshots": [
     { "src": "1.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "الصفحة الرئيسية" },
     { "src": "2.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "اختيار الصف" },
