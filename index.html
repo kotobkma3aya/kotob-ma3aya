@@ -234,7 +234,12 @@ body{padding-bottom:190px!important}
 </div>
 
 <script>
-function toggleLinks(){var c=document.getElementById('linksChat');c.style.display=c.style.display==='block'?'none':'block';}
+function toggleLinks(){
+  var c=document.getElementById('linksChat');
+  var ai=document.getElementById('ai-chat-window');
+  if(ai) ai.style.display='none';
+  c.style.display=c.style.display==='block'?'none':'block';
+}
 function openAI(){
   document.getElementById('linksChat').style.display='none';
   if(typeof toggleAIChat==='function') toggleAIChat();
