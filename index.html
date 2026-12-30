@@ -1678,13 +1678,17 @@ ansItem.remove();
 const hero=document.createElement('section');
 hero.id='heroNew';
 hero.innerHTML=`
+  <style>
+    #heroNew .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    #heroNew .chips a{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border:1.5px solid #0b5d4e;border-radius:999px;background:#fff;color:#123;text-decoration:none;font-weight:700;font-size:15px}
+  </style>
   <h1>🤖 كتابك اللي بتدور عليه، هتلاقيه هنا</h1>
   <p>كتب المدرسة والكتب الخارجية والتقييمات، مجانًا وفي مكان واحد</p>
   <div class="chips">
     <a href="https://t.me/KotobkMaya_bot" target="_blank">📖 اطلب كتاب</a>
     <a href="download.html">📱 حمل التطبيق</a>
     <a href="contact.html">📩 تواصل معنا</a>
-   </div>`;
+  </div>`;
 const primary=document.getElementById('primary-section');
 primary.parentNode.insertBefore(hero,primary);
 </script>
