@@ -15,5 +15,15 @@
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "1.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "الصفحة الرئيسية" },
+    { "src": "2.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "اختيار الصف" },
+    { "src": "3.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "مساعد حل الواجب" },
+    { "src": "4.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "كتب الصف الأول" },
+    { "src": "5.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "اختار صفك" },
+    { "src": "6.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "الكتب الخارجية" },
+    { "src": "7.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "القائمة" },
+    { "src": "8.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "تقييمات الطلاب" }
   ]
 }
