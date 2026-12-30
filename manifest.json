@@ -6,12 +6,15 @@
   "start_url": "/kotob-ma3aya/?app=1.1.0",
   "scope": "/kotob-ma3aya/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
   "categories": ["education", "books"],
   "background_color": "#fff8ec",
   "theme_color": "#0b5d4e",
+  "prefer_related_applications": false,
+  "related_applications": [],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
@@ -24,6 +27,8 @@
     { "src": "5.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "اختار صفك" },
     { "src": "6.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "الكتب الخارجية" },
     { "src": "7.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "القائمة" },
-    { "src": "8.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "تقييمات الطلاب" }
+    { "src": "8.jpeg", "sizes": "720x1600", "type": "image/jpeg", "form_factor": "narrow", "label": "تقييمات الطلاب" },
+    { "src": "wide1.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "الصفحة الرئيسية" },
+    { "src": "wide2.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "مساعد حل الواجب" }
   ]
 }
