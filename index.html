@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+ <script>
+if(new URLSearchParams(location.search).get('app')==='1.1.0')localStorage.setItem('appVersion','1.1.0');
+if(localStorage.getItem('appVersion')==='1.1.0')document.documentElement.classList.add('new110');
+</script>
  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WZHRFBJR"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
