@@ -1794,21 +1794,88 @@ const orangeBtns=['التلخيص','قناة اليوتيوب'];
 document.querySelectorAll('a,button').forEach(el=>{
   const t=el.textContent.trim();
   const known=['الرئيسية','التلخيص','تواصل معنا','الموقع الرسمي','قناة التليجرام','مجتمع التليجرام','جروب الواتساب','مجتمع الواتساب','قناة الواتساب','قناة اليوتيوب','بوت الدعم الفني','بوت طلب الكتب','كل المراحل','الابتدائي','الإعدادي','الثانوي'];
-  if(!known.some(k=>t.includes(k))) return;
-  el.style.cssText+=';border-radius:999px;font-weight:900;border:2px solid #0b5d4e;background:#fff;color:#0b5d4e;padding:9px 16px;text-decoration:none';
-  if(greenBtns.some(k=>t.includes(k))){
-    el.style.background='#0b5d4e';el.style.color='#fff';
-  }
-  if(orangeBtns.some(k=>t.includes(k))){
-    el.style.background='#f97316';el.style.borderColor='#f97316';el.style.color='#fff';
-  }
-});
+<div id="sourceBox" hidden>
+  <button id="sourceClose">✕</button>
+  <h3>🤖 عرفتنا منين؟</h3>
+  <p id="sourceMsg">قولنا وصلتلنا ازاي عشان نعرف نكبر صح.</p>
+  <input id="sourceName" placeholder="اسمك ثلاثي *" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:2px solid #f1e3c8;border-radius:14px;font-family:inherit">
+  <select id="sourceGrade" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:2px solid #f1e3c8;border-radius:14px;font-family:inherit;background:#fff">
+    <option value="">انت في سنة كام؟ *</option>
+    <option>كي جي 1</option>
+    <option>كي جي 2</option>
+    <option>أولى ابتدائي</option>
+    <option>تانية ابتدائي</option>
+    <option>تالتة ابتدائي</option>
+    <option>رابعة ابتدائي</option>
+    <option>خامسة ابتدائي</option>
+    <option>سادسة ابتدائي</option>
+    <option>أولى إعدادي</option>
+    <option>تانية إعدادي</option>
+    <option>تالتة إعدادي</option>
+    <option>أولى ثانوي</option>
+    <option>تانية ثانوي</option>
+  </select>
+  <div class="opts" id="sourceOpts">
+    <button data-source="يوتيوب">▶️ يوتيوب</button>
+    <button data-source="تليجرام">✈️ تليجرام</button>
+    <button data-source="واتساب">💬 واتساب</button>
+    <button data-source="صديق">👥 صديق</button>
+    <button data-source="بحث جوجل">🔍 بحث جوجل</button>
+    <button id="otherBtn">✨ حاجة تانية</button>
+  </div>
+  <div id="otherBox" hidden>
+    <input id="otherText" placeholder="ايه هي الحاجة التانية؟">
+    <button id="otherSend">إرسال</button>
+  </div>
+</div>
 
-document.querySelectorAll('input').forEach(inp=>{
-  if((inp.placeholder||'').includes('ابحث')){
-    inp.style.cssText+=';border:2px solid #0b5d4e;border-radius:999px;background:#fff8ec;color:#17352f;padding:14px 20px';
-  }
+<script>
+const SOURCE_WORKER_URL='https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev';
+const sourceBox=document.getElementById('sourceBox');
+if(!localStorage.getItem('kotobSourceDone3')){
+  setTimeout(()=>sourceBox.hidden=false,4000);
+}
+function closeSourceBox(){
+  sourceBox.hidden=true;
+}
+document.getElementById('sourceClose').onclick=closeSourceBox;
+
+async function sendSource(value){
+    const name=document.getElementById('sourceName').value.trim().replace(/\s+/g,' ');
+    const grade=document.getElementById('sourceGrade').value;
+    if(name.split(' ').filter(Boolean).length<3){
+      document.getElementById('sourceMsg').textContent='اكتب اسمك ثلاثي ✍️';
+      document.getElementById('sourceName').focus();
+      return;
+    }
+    if(!grade){
+      document.getElementById('sourceMsg').textContent='اختار انت في سنة كام؟ 🎒';
+      document.getElementById('sourceGrade').focus();
+      return;
+    }
+    document.getElementById('sourceMsg').textContent='بيتبعت...';
+    await fetch(SOURCE_WORKER_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({type:'source',text:'🤖 عرفتنا منين؟\n\n👤 الاسم: '+name+'\n🎒 الصف: '+grade+'\n📌 الإجابة: '+value+'\n🕐 الوقت: '+new Date().toLocaleString('ar-EG')})
+  });
+  document.getElementById('sourceOpts').hidden=true;
+  document.getElementById('otherBox').hidden=true;
+  document.getElementById('sourceMsg').textContent='شكرًا ليك 🤍 وصلنا ردك';
+  localStorage.setItem('kotobSourceDone3','1');
+  setTimeout(()=>sourceBox.hidden=true,2000);
+}
+document.querySelectorAll('[data-source]').forEach(b=>{
+  b.onclick=()=>sendSource(b.dataset.source);
 });
+document.getElementById('otherBtn').onclick=()=>{
+  document.getElementById('otherBox').hidden=false;
+  document.getElementById('otherText').focus();
+};
+document.getElementById('otherSend').onclick=()=>{
+  const v=document.getElementById('otherText').value.trim();
+  if(v) sendSource('حاجة تانية: '+v);
+};
 </script>
  <script>
 /* فهرس كل صف وكل سلسلة، العدد بيتحسب لوحده */
