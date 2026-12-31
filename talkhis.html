@@ -8,14 +8,11 @@
 <title>تلخيص الكتب - كتبك معايا</title>
 <style>
 *{box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:18px}
+body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:70px 18px 18px}
 .lang{position:fixed;top:14px;inset-inline-end:14px;display:flex;background:#fff;border:2px solid #f1e3c8;border-radius:50px;overflow:hidden;box-shadow:0 6px 18px rgba(11,93,78,.14);z-index:10}
 .lang button{border:0;background:transparent;padding:9px 16px;font-weight:900;font-size:15px;color:#0b5d4e;cursor:pointer}
 .lang button.on{background:#0b5d4e;color:#fff}
-nav{margin:34px auto 8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-nav a{background:#fff;color:#0b5d4e;border:2px solid #f1e3c8;padding:10px 22px;border-radius:50px;text-decoration:none;font-weight:800}
-nav a.on{background:#0b5d4e;color:#fff;border-color:#0b5d4e}
-.card{background:#fff;max-width:600px;margin:22px auto;padding:35px 25px;border-radius:26px;border:2px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.12)}
+.card{background:#fff;max-width:600px;margin:0 auto;padding:35px 25px;border-radius:26px;border:2px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.12)}
 .card img{width:90px;height:90px;border-radius:22px;border:3px solid #f1e3c8;object-fit:cover}
 h1{margin:14px 0 10px;font-size:32px;font-weight:900;color:#0b5d4e}
 p{font-size:19px;line-height:1.9;margin:8px 0}
@@ -31,12 +28,6 @@ small{display:block;margin-top:14px;opacity:.75;line-height:1.8}
 <button id="btnAr" onclick="setLang('ar')">ع</button>
 <button id="btnEn" onclick="setLang('en')">En</button>
 </div>
-
-<nav>
-<a href="index.html" data-i18n="home"></a>
-<a href="talkhis.html" class="on" data-i18n="summary"></a>
-<a href="contact.html" data-i18n="contact"></a>
-</nav>
 
 <div class="card">
 <img src="IMG-20261230-WA0100.jpg" alt="كتبك معايا">
@@ -54,8 +45,8 @@ small{display:block;margin-top:14px;opacity:.75;line-height:1.8}
 
 <script>
 const T={
-ar:{pageTitle:"تلخيص الكتب - كتبك معايا",home:"🏠 الرئيسية",summary:"📚 التلخيص",contact:"💬 تواصل معنا",title:"📚 خدمة تلخيص الكتب الدراسية",desc:"هنلخص لك كتابك بأفضل طريقة عشان تسهل عليك المذاكرة",available:"التلخيص متاح بصيغ:",order:"👉 اطلب تلخيصك من هنا",note:"هتتحول لبوت التليجرام تكمل طلبك من هناك"},
-en:{pageTitle:"Book Summaries - Kotobk Ma3aya",home:"🏠 Home",summary:"📚 Summaries",contact:"💬 Contact Us",title:"📚 School Book Summary Service",desc:"We will summarize your book in the best way to make studying easier for you",available:"Summaries are available in:",order:"👉 Order your summary here",note:"You will be taken to the Telegram bot to complete your order"}
+ar:{pageTitle:"تلخيص الكتب - كتبك معايا",title:"📚 خدمة تلخيص الكتب الدراسية",desc:"هنلخص لك كتابك بأفضل طريقة عشان تسهل عليك المذاكرة",available:"التلخيص متاح بصيغ:",order:"👉 اطلب تلخيصك من هنا",note:"هتتحول لبوت التليجرام تكمل طلبك من هناك"},
+en:{pageTitle:"Book Summaries - Kotobk Ma3aya",title:"📚 School Book Summary Service",desc:"We will summarize your book in the best way to make studying easier for you",available:"Summaries are available in:",order:"👉 Order your summary here",note:"You will be taken to the Telegram bot to complete your order"}
 };
 function setLang(l){
 document.documentElement.lang=l;
