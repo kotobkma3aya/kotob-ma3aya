@@ -9,9 +9,12 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
 body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:32px 18px}
-img{width:110px;height:110px;border-radius:26px;border:3px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.18);object-fit:cover}
+.lang{position:fixed;top:14px;inset-inline-end:14px;display:flex;background:#fff;border:2px solid #f1e3c8;border-radius:50px;overflow:hidden;box-shadow:0 6px 18px rgba(11,93,78,.14)}
+.lang button{border:0;background:transparent;padding:9px 16px;font-weight:900;font-size:15px;color:#0b5d4e;cursor:pointer}
+.lang button.on{background:#0b5d4e;color:#fff}
+img{width:110px;height:110px;border-radius:26px;border:3px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.18);object-fit:cover;margin-top:26px}
 h1{margin:18px 0 6px;font-size:32px;color:#0b5d4e}
-p{line-height:1.8;color:#17352f}
+p{line-height:1.8}
 .info{display:flex;justify-content:center;gap:14px;margin:24px auto;flex-wrap:wrap;max-width:520px}
 .info div{background:#fff;border:2px solid #f1e3c8;border-radius:18px;padding:12px 18px;min-width:105px}
 .info b{display:block;font-size:18px;color:#0b5d4e}
@@ -19,22 +22,41 @@ p{line-height:1.8;color:#17352f}
 .btn{display:block;max-width:420px;margin:14px auto;padding:17px;border-radius:50px;background:#f97316;color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:0 10px 24px rgba(249,115,22,.28)}
 .btn-win{background:#0b5d4e;box-shadow:0 10px 24px rgba(11,93,78,.25)}
 .btn2{background:#fff;color:#0b5d4e;border:2px solid #0b5d4e;box-shadow:none}
-.btn:hover{filter:brightness(1.05)}
-small{display:block;margin-top:16px;line-height:1.8;color:#17352f;opacity:.75}
+small{display:block;margin-top:16px;line-height:1.8;opacity:.75}
 @media(max-width:768px){h1{font-size:27px}.btn{font-size:17px;padding:15px}}
 </style>
 </head>
 <body>
-<img src="IMG-20261230-WA0100.jpg" alt="كتبك معايا">
-<h1>📚 تطبيق كتبك معايا</h1>
-<p>كل كتبك ومذكراتك في مكان واحد<br>خفيف وسريع ويشتغل على موبايلك على طول</p>
-<div class="info">
-<div><span>أندرويد</span><b>1.0.0</b><span>2.68 ميجابايت</span></div>
-<div><span>ويندوز</span><b>1.0.0</b><span>180 ميجابايت</span></div>
+<div class="lang">
+<button id="btnAr" onclick="setLang('ar')">ع</button>
+<button id="btnEn" onclick="setLang('en')">En</button>
 </div>
-<a class="btn" href="kotobkma3aya.apk" download>⬇ تحميل للأندرويد 1.0.0</a>
-<a class="btn btn-win" href="https://github.com/kotobkma3aya/kotob-ma3aya/releases/download/v1.0.0/Kotobk.Ma3aya.Setup.1.0.0.exe">💻 تحميل للكمبيوتر 1.0.0</a>
-<a class="btn btn2" href="index.html">🌐 افتح الموقع من المتصفح</a>
-<small>لو ظهرت رسالة تثبيت من مصادر غير معروفة، دوس سماح وبعدين تثبيت</small>
+<img src="IMG-20261230-WA0100.jpg" alt="كتبك معايا">
+<h1 data-i18n="title"></h1>
+<p data-i18n="desc"></p>
+<div class="info">
+<div><span data-i18n="android"></span><b>1.0.0</b><span data-i18n="androidSize"></span></div>
+<div><span data-i18n="windows"></span><b>1.0.0</b><span data-i18n="windowsSize"></span></div>
+</div>
+<a class="btn" href="kotobkma3aya.apk" download data-i18n="dlAndroid"></a>
+<a class="btn btn-win" href="https://github.com/kotobkma3aya/kotob-ma3aya/releases/download/v1.0.0/Kotobk.Ma3aya.Setup.1.0.0.exe" data-i18n="dlWindows"></a>
+<a class="btn btn2" href="index.html" data-i18n="openSite"></a>
+<small data-i18n="note"></small>
+<script>
+const T={
+ar:{pageTitle:"تحميل تطبيق كتبك معايا",title:"📚 تطبيق كتبك معايا",desc:"كل كتبك ومذكراتك في مكان واحد<br>خفيف وسريع ويشتغل على موبايلك على طول",android:"أندرويد",androidSize:"2.68 ميجابايت",windows:"ويندوز",windowsSize:"180 ميجابايت",dlAndroid:"⬇ تحميل للأندرويد 1.0.0",dlWindows:"💻 تحميل للكمبيوتر 1.0.0",openSite:"🌐 افتح الموقع من المتصفح",note:"لو ظهرت رسالة تثبيت من مصادر غير معروفة، دوس سماح وبعدين تثبيت"},
+en:{pageTitle:"Download Kotobk Ma3aya App",title:"📚 Kotobk Ma3aya App",desc:"All your books and notes in one place<br>Light, fast, and ready on your phone",android:"Android",androidSize:"2.68 MB",windows:"Windows",windowsSize:"180 MB",dlAndroid:"⬇ Download for Android 1.0.0",dlWindows:"💻 Download for Windows 1.0.0",openSite:"🌐 Open the website in your browser",note:"If you see an unknown sources message, tap Allow, then Install"}
+};
+function setLang(l){
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+document.title=T[l].pageTitle;
+document.querySelectorAll("[data-i18n]").forEach(e=>e.innerHTML=T[l][e.dataset.i18n]);
+btnAr.classList.toggle("on",l==="ar");
+btnEn.classList.toggle("on",l==="en");
+localStorage.setItem("lang",l);
+}
+setLang(localStorage.getItem("lang")||"ar");
+</script>
 </body>
 </html>
