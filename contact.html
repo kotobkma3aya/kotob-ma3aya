@@ -4,91 +4,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="contact_small.png">
+<link rel="icon" type="image/jpeg" href="IMG-20261230-WA0104.jpg">
 <title>تواصل معنا</title>
 <style>
-body{font-family:'Cairo', sans-serif; margin:0; background:#f5f5f5; text-align:center}
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:18px}
+.lang{position:fixed;top:14px;inset-inline-end:14px;display:flex;background:#fff;border:2px solid #f1e3c8;border-radius:50px;overflow:hidden;box-shadow:0 6px 18px rgba(11,93,78,.14);z-index:10}
+.lang button{border:0;background:transparent;padding:9px 16px;font-weight:900;font-size:15px;color:#0b5d4e;cursor:pointer}
+.lang button.on{background:#0b5d4e;color:#fff}
+nav{margin:34px auto 8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+nav a{background:#fff;color:#0b5d4e;border:2px solid #f1e3c8;padding:10px 22px;border-radius:50px;text-decoration:none;font-weight:800}
+nav a.on{background:#0b5d4e;color:#fff;border-color:#0b5d4e}
+.card{background:#fff;max-width:600px;margin:22px auto;padding:35px 25px;border-radius:26px;border:2px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.12)}
+.card img{width:90px;height:90px;border-radius:22px;border:3px solid #f1e3c8;object-fit:cover}
+h1{margin:14px 0 6px;font-size:32px;font-weight:900;color:#0b5d4e}
+p{font-size:18px;color:#17352f;opacity:.8;margin:0 0 22px}
+.btn{display:block;max-width:420px;margin:14px auto;padding:16px;border-radius:50px;color:#fff;font-weight:900;font-size:19px;text-decoration:none}
+.btn-wa{background:#25D366;box-shadow:0 10px 24px rgba(37,211,102,.28)}
+.btn-tg{background:#fff;color:#0b5d4e;border:2px solid #0b5d4e}
+.btn-mail{background:#f97316;box-shadow:0 10px 24px rgba(249,115,22,.28)}
+#waChoice{display:none;position:fixed;inset:0;background:rgba(23,53,47,.6);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff8ec;border:2px solid #f1e3c8;border-radius:26px;padding:25px;max-width:350px;width:100%}
+.modal h3{margin:10px 0 5px;color:#0b5d4e;font-size:22px}
+.modal p{font-size:15px;margin-bottom:20px}
+.soon{background:#fff;border:2px dashed #f1e3c8;border-radius:18px;padding:16px;margin-bottom:12px;opacity:.8}
+.soon b{font-size:17px}
+.soon .handle{color:#0b5d4e;font-weight:900;margin:6px 0}
+.soon small{color:#f97316;font-weight:800}
+.group{display:block;background:#25D366;color:#fff;text-decoration:none;border-radius:18px;padding:16px}
+.group b{font-size:17px}
+.group div{font-size:13px;opacity:.92;margin-top:5px}
+.cancel{background:none;border:none;color:#17352f;opacity:.65;margin-top:18px;cursor:pointer;font-size:15px;font-weight:800}
+@media(max-width:768px){h1{font-size:27px}.btn{font-size:17px;padding:15px}}
 </style>
 </head>
 <body>
-
-<nav style="background:white; padding:15px; text-align:center;">
-<a href="index.html" style="background:#1976d2; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px;">🏠 الرئيسية</a>
-<a href="talkhis.html" style="background:#8e24aa; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px;">📚 التلخيص</a>
-<a href="contact.html" style="background:#009688; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px;">💬 تواصل معنا</a>
-</nav>
-
-<div style="background:white; max-width:600px; margin:30px auto; padding:35px 25px; border-radius:20px; box-shadow:0 4px 20px rgba(0,0,0,0.1); text-align:center;">
-<h1>💬 تواصل معنا</h1>
-<p style="font-size:18px; color:#555;">للتواصل والاستفسارات</p>
-<br>
-<a href="#" onclick="openWaChoice(event)" style="background:#25D366; color:white; padding:15px 35px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:8px; font-size:19px;">💚 واتساب</a>
-<br>
-<a href="https://t.me/MohamedHelpDesk_bot" style="background:#0088cc; color:white; padding:15px 35px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:8px; font-size:19px;">✈️ بوت التليجرام</a>
-  <br>
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=kotobkma3aya@gmail.com&su=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" style="background:#EA4335; color:white; padding:15px 35px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:8px; font-size:19px;">✉️ راسلنا بالإيميل</a>
+<div class="lang">
+<button id="btnAr" onclick="setLang('ar')">ع</button>
+<button id="btnEn" onclick="setLang('en')">En</button>
 </div>
 
-<!-- شاشة اختيار واتساب -->
-<div id="waChoice" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
-  <div style="background:white;border-radius:24px;padding:25px;max-width:350px;width:100%;text-align:center;box-sizing:border-box">
-    <div style="font-size:45px">💬</div>
-    <h3 style="margin:10px 0 5px">تحب تكلمنا إزاي؟</h3>
-    <p style="color:#666;margin:0 0 20px">اختار اللي يناسبك</p>
+<nav>
+<a href="index.html" data-i18n="home"></a>
+<a href="talkhis.html" data-i18n="summary"></a>
+<a href="contact.html" class="on" data-i18n="contact"></a>
+</nav>
 
-    <div style="background:#f0f0f0;border-radius:16px;padding:16px;margin-bottom:12px;opacity:.75">
-     <div style="font-weight:bold;font-size:17px">👤 رسالة مباشرة</div>
-      <div dir="ltr" style="color:#128C7E;font-weight:bold;margin:6px 0">@kotobkma3aya</div>
-      <div style="font-size:13px;color:#888">قريبًا 🔜 لسه واتساب مفعّلهاش</div>
-    </div>
+<div class="card">
+<img src="IMG-20261230-WA0100.jpg" alt="كتبك معايا">
+<h1 data-i18n="title"></h1>
+<p data-i18n="desc"></p>
+<a href="#" onclick="openWaChoice(event)" class="btn btn-wa" data-i18n="whatsapp"></a>
+<a href="https://t.me/MohamedHelpDesk_bot" class="btn btn-tg" data-i18n="telegram"></a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=kotobkma3aya@gmail.com&su=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" class="btn btn-mail" data-i18n="email"></a>
+</div>
 
-    <a href="https://chat.whatsapp.com/FNSkTeGrzBXEEyI1h3lPmz" target="_blank" style="display:block;background:linear-gradient(135deg,#25D366,#128C7E);color:white;text-decoration:none;border-radius:16px;padding:16px">
-      <div style="font-weight:bold;font-size:17px">👥 جروب الواتساب</div>
-      <div style="font-size:13px;opacity:.9;margin-top:5px">اسأل وهتلاقي اللي يساعدك</div>
-    </a>
-
-    <button onclick="document.getElementById('waChoice').style.display='none'" style="background:none;border:none;color:#888;margin-top:18px;cursor:pointer;font-size:15px">إلغاء</button>
-  </div>
+<div id="waChoice">
+<div class="modal">
+<div style="font-size:45px">💬</div>
+<h3 data-i18n="waTitle"></h3>
+<p data-i18n="waDesc"></p>
+<div class="soon">
+<b data-i18n="direct"></b>
+<div class="handle" dir="ltr">@kotobkma3aya</div>
+<small data-i18n="soon"></small>
+</div>
+<a href="https://chat.whatsapp.com/FNSkTeGrzBXEEyI1h3lPmz" target="_blank" class="group">
+<b data-i18n="group"></b>
+<div data-i18n="groupDesc"></div>
+</a>
+<button class="cancel" onclick="document.getElementById('waChoice').style.display='none'" data-i18n="cancel"></button>
+</div>
 </div>
 
 <script>
+const T={
+ar:{pageTitle:"تواصل معنا",home:"🏠 الرئيسية",summary:"📚 التلخيص",contact:"💬 تواصل معنا",title:"💬 تواصل معنا",desc:"للتواصل والاستفسارات",whatsapp:"💚 واتساب",telegram:"✈️ بوت التليجرام",email:"✉️ راسلنا بالإيميل",waTitle:"تحب تكلمنا إزاي؟",waDesc:"اختار اللي يناسبك",direct:"👤 رسالة مباشرة",soon:"قريبًا 🔜 لسه واتساب مفعّلهاش",group:"👥 جروب الواتساب",groupDesc:"اسأل وهتلاقي اللي يساعدك",cancel:"إلغاء"},
+en:{pageTitle:"Contact Us",home:"🏠 Home",summary:"📚 Summaries",contact:"💬 Contact Us",title:"💬 Contact Us",desc:"For questions and inquiries",whatsapp:"💚 WhatsApp",telegram:"✈️ Telegram Bot",email:"✉️ Email Us",waTitle:"How would you like to reach us?",waDesc:"Choose what suits you",direct:"👤 Direct Message",soon:"Coming soon 🔜 WhatsApp has not enabled it yet",group:"👥 WhatsApp Group",groupDesc:"Ask and someone will help you",cancel:"Cancel"}
+};
+function setLang(l){
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+document.title=T[l].pageTitle;
+document.querySelectorAll("[data-i18n]").forEach(e=>e.innerHTML=T[l][e.dataset.i18n]);
+btnAr.classList.toggle("on",l==="ar");
+btnEn.classList.toggle("on",l==="en");
+localStorage.setItem("lang",l);
+}
+setLang(localStorage.getItem("lang")||"ar");
 function openWaChoice(e){
-  e.preventDefault();
-  document.getElementById('waChoice').style.display='flex';
+e.preventDefault();
+document.getElementById('waChoice').style.display='flex';
 }
 document.getElementById('waChoice').addEventListener('click',function(e){
-  if(e.target===this) this.style.display='none';
+if(e.target===this) this.style.display='none';
 });
 </script>
-
-<!-- توحيد الخط على نظام الرئيسية -->
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{
-  font-family: 'Cairo', sans-serif !important;
-}
-body{
-  font-family: 'Cairo', sans-serif !important;
-  font-weight: 600 !important;
-}
-a, button, .nav-btn, nav a{
-  font-family: 'Cairo', sans-serif !important;
-  font-weight: 800 !important;
-  font-size: 15px !important;
-  letter-spacing: 0 !important;
-}
-h1{
-  font-weight: 900 !important;
-  font-size: 28px !important;
-  color: #111 !important;
-}
-h2, h3, p, span, div{
-  font-weight: 600 !important;
-}
-button, .btn, a[href*="wa.me"]{
-  font-weight: 800 !important;
-  font-size: 15px !important;
-}
-</style>
 </body>
 </html>
