@@ -2,6 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
  <script>
+(function () {
+  var appVersion = new URLSearchParams(location.search).get('app');
+  var alreadySeen = sessionStorage.getItem('seenUpdates110');
+
+  if (appVersion === '1.0.0' && !alreadySeen) {
+    sessionStorage.setItem('seenUpdates110', '1');
+    location.replace('updates.html');
+  }
+})();
+ </script>
+ <script>
 var appV=new URLSearchParams(location.search).get('app');
 if(appV==='1.1.0')localStorage.setItem('appVersion','1.1.0');
 if(appV==='1.0.0')localStorage.removeItem('appVersion');
