@@ -8,15 +8,12 @@
 <title>تواصل معنا</title>
 <style>
 *{box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:18px}
+body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:70px 18px 18px}
 .lang{position:fixed;top:14px;inset-inline-end:14px;display:flex;background:#fff;border:2px solid #f1e3c8;border-radius:50px;overflow:hidden;box-shadow:0 6px 18px rgba(11,93,78,.14);z-index:10}
 .lang button{border:0;background:transparent;padding:9px 16px;font-weight:900;font-size:15px;color:#0b5d4e;cursor:pointer}
 .lang button.on{background:#0b5d4e;color:#fff}
-nav{margin:34px auto 8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-nav a{background:#fff;color:#0b5d4e;border:2px solid #f1e3c8;padding:10px 22px;border-radius:50px;text-decoration:none;font-weight:800}
-nav a.on{background:#0b5d4e;color:#fff;border-color:#0b5d4e}
-.card{background:#fff;max-width:600px;margin:22px auto;padding:35px 25px;border-radius:26px;border:2px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.12)}
-.card img{width:90px;height:90px;border-radius:22px;border:3px solid #f1e3c8;object-fit:cover}
+.card{background:#fff;max-width:600px;margin:0 auto;padding:35px 25px;border-radius:26px;border:2px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.12)}
+.card img{width:220px;max-width:80%;height:auto;border-radius:22px}
 h1{margin:14px 0 6px;font-size:32px;font-weight:900;color:#0b5d4e}
 p{font-size:18px;color:#17352f;opacity:.8;margin:0 0 22px}
 .btn{display:block;max-width:420px;margin:14px auto;padding:16px;border-radius:50px;color:#fff;font-weight:900;font-size:19px;text-decoration:none}
@@ -44,14 +41,8 @@ p{font-size:18px;color:#17352f;opacity:.8;margin:0 0 22px}
 <button id="btnEn" onclick="setLang('en')">En</button>
 </div>
 
-<nav>
-<a href="index.html" data-i18n="home"></a>
-<a href="talkhis.html" data-i18n="summary"></a>
-<a href="contact.html" class="on" data-i18n="contact"></a>
-</nav>
-
 <div class="card">
-<img src="IMG-20261230-WA0100.jpg" alt="كتبك معايا">
+<img src="IMG-20261231-WA6513.jpg" alt="تواصل معنا">
 <h1 data-i18n="title"></h1>
 <p data-i18n="desc"></p>
 <a href="#" onclick="openWaChoice(event)" class="btn btn-wa" data-i18n="whatsapp"></a>
@@ -79,8 +70,8 @@ p{font-size:18px;color:#17352f;opacity:.8;margin:0 0 22px}
 
 <script>
 const T={
-ar:{pageTitle:"تواصل معنا",home:"🏠 الرئيسية",summary:"📚 التلخيص",contact:"💬 تواصل معنا",title:"💬 تواصل معنا",desc:"للتواصل والاستفسارات",whatsapp:"💚 واتساب",telegram:"✈️ بوت التليجرام",email:"✉️ راسلنا بالإيميل",waTitle:"تحب تكلمنا إزاي؟",waDesc:"اختار اللي يناسبك",direct:"👤 رسالة مباشرة",soon:"قريبًا 🔜 لسه واتساب مفعّلهاش",group:"👥 جروب الواتساب",groupDesc:"اسأل وهتلاقي اللي يساعدك",cancel:"إلغاء"},
-en:{pageTitle:"Contact Us",home:"🏠 Home",summary:"📚 Summaries",contact:"💬 Contact Us",title:"💬 Contact Us",desc:"For questions and inquiries",whatsapp:"💚 WhatsApp",telegram:"✈️ Telegram Bot",email:"✉️ Email Us",waTitle:"How would you like to reach us?",waDesc:"Choose what suits you",direct:"👤 Direct Message",soon:"Coming soon 🔜 WhatsApp has not enabled it yet",group:"👥 WhatsApp Group",groupDesc:"Ask and someone will help you",cancel:"Cancel"}
+ar:{pageTitle:"تواصل معنا",title:"💬 تواصل معنا",desc:"للتواصل والاستفسارات",whatsapp:"💚 واتساب",telegram:"✈️ بوت التليجرام",email:"✉️ راسلنا بالإيميل",waTitle:"تحب تكلمنا إزاي؟",waDesc:"اختار اللي يناسبك",direct:"👤 رسالة مباشرة",soon:"قريبًا 🔜 لسه واتساب مفعّلهاش",group:"👥 جروب الواتساب",groupDesc:"اسأل وهتلاقي اللي يساعدك",cancel:"إلغاء"},
+en:{pageTitle:"Contact Us",title:"💬 Contact Us",desc:"For questions and inquiries",whatsapp:"💚 WhatsApp",telegram:"✈️ Telegram Bot",email:"✉️ Email Us",waTitle:"How would you like to reach us?",waDesc:"Choose what suits you",direct:"👤 Direct Message",soon:"Coming soon 🔜 WhatsApp has not enabled it yet",group:"👥 WhatsApp Group",groupDesc:"Ask and someone will help you",cancel:"Cancel"}
 };
 function setLang(l){
 document.documentElement.lang=l;
