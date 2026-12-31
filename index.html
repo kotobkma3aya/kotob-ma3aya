@@ -1383,7 +1383,26 @@ document.addEventListener('DOMContentLoaded', function(){
   <div style="background:#fff;border-radius:18px;padding:22px;text-align:center;max-width:380px;width:100%;">
     <h2 style="margin:0;">عرفتنا منين؟ 📍</h2>
     <p style="margin:10px 0;">اختار واحدة بس عشان نعرف نوصل لصحابك أكتر</p>
-    <select id="gateSource" onchange="checkOther()" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;">
+    <input id="gateName" type="text" placeholder="اسمك إيه؟ ✍️" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;box-sizing:border-box;">
+    <select id="gateGrade" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;margin-top:10px;">
+      <option value="">انت في صف إيه؟ 🎒</option>
+      <option>الصف الأول الابتدائي</option>
+      <option>الصف الثاني الابتدائي</option>
+      <option>الصف الثالث الابتدائي</option>
+      <option>الصف الرابع الابتدائي</option>
+      <option>الصف الخامس الابتدائي</option>
+      <option>الصف السادس الابتدائي</option>
+      <option>الصف الأول الإعدادي</option>
+      <option>الصف الثاني الإعدادي</option>
+      <option>الصف الثالث الإعدادي</option>
+      <option>الصف الأول الثانوي</option>
+      <option>الصف الثاني الثانوي (علمي)</option>
+      <option>الصف الثاني الثانوي (أدبي)</option>
+      <option>الصف الثاني الثانوي (بكالوريا)</option>
+      <option>الصف الثالث الثانوي</option>
+      <option>ولي أمر / مدرس</option>
+    </select>
+    <select id="gateSource" onchange="checkOther()" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:15px;text-align:center;margin-top:10px;">
       <option value="واتساب">واتساب</option>
       <option value="من صاحب">من صاحب</option>
       <option value="من المدرسة">من المدرسة</option>
@@ -1402,7 +1421,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <script>
 var WORKER_URL_SOURCE = "https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev/";
 
-if(localStorage.getItem('sourceDone') === '1'){
+if(localStorage.getItem('sourceDone2') === '1'){
   var sb = document.getElementById('sourceBar');
   if(sb) sb.style.display = 'none';
 }
@@ -1421,8 +1440,18 @@ function checkOther(){
   document.getElementById('gateOther').style.display = val === 'أخرى' ? 'block' : 'none';
 }
 async function sendGateSource(){
+  var name = document.getElementById('gateName').value.trim();
+  var grade = document.getElementById('gateGrade').value;
   var source = document.getElementById('gateSource').value;
 
+  if(!name){
+    alert('اكتب اسمك الأول ✍️');
+    return;
+  }
+  if(!grade){
+    alert('اختار انت في صف إيه 🎒');
+    return;
+  }
   if(source === 'وسائل التواصل الاجتماعي'){
     var social = document.getElementById('gateSocial').value.trim();
     if(!social){
@@ -1431,7 +1460,6 @@ async function sendGateSource(){
     }
     source = 'وسائل التواصل: ' + social;
   }
-
   if(source === 'أخرى'){
     var other = document.getElementById('gateOther').value.trim();
     if(!other){
@@ -1445,12 +1473,12 @@ async function sendGateSource(){
     await fetch(WORKER_URL_SOURCE, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ text: '📍 حد جديد عرفنا منين؟\n\n📍 المصدر: ' + source, type: 'source' })
+      body: JSON.stringify({ text: '📍 حد جديد عرفنا منين؟\n\n👤 الاسم: ' + name + '\n🎒 الصف: ' + grade + '\n📍 المصدر: ' + source, type: 'source' })
     });
   }catch(err){}
   document.getElementById('sourceOverlay').style.display = 'none';
   document.getElementById('sourceBar').style.display = 'none';
-  localStorage.setItem('sourceDone', '1');
+  localStorage.setItem('sourceDone2', '1');
   alert('شكرا ليك! ❤️ كمل براحتك');
 }
 </script>
