@@ -178,6 +178,39 @@ footer a:hover,.footer a:hover{background:#f97316;border-color:#f97316}
 </style>
 </head>
 <body>
+ <!-- ===== شريط 2027 ===== -->
+<style>
+.newyear2027{
+  position:relative;overflow:hidden;text-align:center;
+  margin:14px 14px 18px;padding:18px 14px 16px;border-radius:26px;
+  background:linear-gradient(135deg,#0b5d4e,#0e7a63 55%,#f97316);
+  color:#fff;box-shadow:0 14px 34px rgba(11,93,78,.28);
+  font-family:'Cairo',system-ui,sans-serif;
+}
+.newyear2027 .year{
+  font-size:58px;line-height:1;font-weight:900;letter-spacing:4px;
+  background:linear-gradient(180deg,#fff7cc,#ffd166 55%,#f59e0b);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));
+  animation:nyPulse 2s ease-in-out infinite;
+}
+.newyear2027 .msg{font-size:20px;font-weight:900;margin-top:6px}
+.newyear2027 .sub{font-size:15px;font-weight:700;opacity:.92;margin-top:3px}
+.newyear2027 .spark{position:absolute;font-size:18px;animation:nyTwinkle 1.6s ease-in-out infinite}
+@keyframes nyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes nyTwinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
+@media(max-width:600px){.newyear2027 .year{font-size:46px}.newyear2027 .msg{font-size:18px}}
+</style>
+
+<div class="newyear2027">
+  <span class="spark" style="top:12px;inset-inline-start:16px">✨</span>
+  <span class="spark" style="top:16px;inset-inline-end:18px;animation-delay:.4s">🎉</span>
+  <span class="spark" style="bottom:14px;inset-inline-start:24px;animation-delay:.8s">❄️</span>
+  <span class="spark" style="bottom:12px;inset-inline-end:24px;animation-delay:1.2s">✨</span>
+  <div class="year" dir="ltr">2027</div>
+  <div class="msg">🎆 سنة جديدة سعيدة 🎆</div>
+  <div class="sub">كل سنة وانتوا طيبين من كتبك معايا 📚</div>
+</div>
 <button id="rightsBtn" onclick="document.getElementById('rightsBox').style.display='flex'">
   ⚖️ لو انت من أصحاب حقوق النشر دوس هنا
 </button>
