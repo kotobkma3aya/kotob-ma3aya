@@ -1687,8 +1687,8 @@ document.getElementById('sourceClose').onclick=closeSource;
 async function sendSource(value){
     const name=document.getElementById('sourceName').value.trim();
     const grade=document.getElementById('sourceGrade').value;
-    if(!name){
-      document.getElementById('sourceMsg').textContent='اكتب اسمك الأول ✍️';
+        if(name.split(/\s+/).filter(Boolean).length < 3){
+      document.getElementById('sourceMsg').textContent='اكتب اسمك ثلاثي ✍️';
       document.getElementById('sourceName').focus();
       return;
     }
