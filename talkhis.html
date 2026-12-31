@@ -4,63 +4,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="image.png">
+<link rel="icon" type="image/jpeg" href="IMG-20261230-WA0104.jpg">
 <title>تلخيص الكتب - كتبك معايا</title>
 <style>
-body{font-family:'Cairo', sans-serif; margin:0; background:white; text-align:center}
-nav{background:#007bff; padding:15px}
-nav a{color:white; text-decoration:none; margin:0 15px; font-size:18px}
-.box{max-width:600px; margin:50px auto; background:white; padding:30px; border-radius:15px}
-.btn{background:#007bff; color:white; padding:14px 35px; border-radius:10px; text-decoration:none; display:inline-block; font-size:19px; margin-top:15px}
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#fff8ec;color:#17352f;text-align:center;padding:18px}
+.lang{position:fixed;top:14px;inset-inline-end:14px;display:flex;background:#fff;border:2px solid #f1e3c8;border-radius:50px;overflow:hidden;box-shadow:0 6px 18px rgba(11,93,78,.14);z-index:10}
+.lang button{border:0;background:transparent;padding:9px 16px;font-weight:900;font-size:15px;color:#0b5d4e;cursor:pointer}
+.lang button.on{background:#0b5d4e;color:#fff}
+nav{margin:34px auto 8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+nav a{background:#fff;color:#0b5d4e;border:2px solid #f1e3c8;padding:10px 22px;border-radius:50px;text-decoration:none;font-weight:800}
+nav a.on{background:#0b5d4e;color:#fff;border-color:#0b5d4e}
+.card{background:#fff;max-width:600px;margin:22px auto;padding:35px 25px;border-radius:26px;border:2px solid #f1e3c8;box-shadow:0 14px 34px rgba(11,93,78,.12)}
+.card img{width:90px;height:90px;border-radius:22px;border:3px solid #f1e3c8;object-fit:cover}
+h1{margin:14px 0 10px;font-size:32px;font-weight:900;color:#0b5d4e}
+p{font-size:19px;line-height:1.9;margin:8px 0}
+.formats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px auto 6px}
+.formats span{background:#fff8ec;border:2px solid #f1e3c8;color:#f97316;font-weight:900;border-radius:50px;padding:8px 18px}
+.btn{display:block;max-width:420px;margin:22px auto 6px;padding:16px;border-radius:50px;background:#f97316;color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:0 10px 24px rgba(249,115,22,.28)}
+small{display:block;margin-top:14px;opacity:.75;line-height:1.8}
+@media(max-width:768px){h1{font-size:26px}.btn{font-size:17px;padding:15px}p{font-size:17px}}
 </style>
 </head>
 <body>
-<nav style="background:white; padding:15px; text-align:center;">
-<a href="index.html" style="background:#1976d2; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px;">🏠 الرئيسية</a>
-<a href="talkhis.html" style="background:#8e24aa; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px;">📚 التلخيص</a>
-<a href="contact.html" style="background:#009688; color:white; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px;">💬 تواصل معنا</a>
+<div class="lang">
+<button id="btnAr" onclick="setLang('ar')">ع</button>
+<button id="btnEn" onclick="setLang('en')">En</button>
+</div>
+
+<nav>
+<a href="index.html" data-i18n="home"></a>
+<a href="talkhis.html" class="on" data-i18n="summary"></a>
+<a href="contact.html" data-i18n="contact"></a>
 </nav>
 
-<div class="box">
-<div style="background:white; max-width:600px; margin:30px auto; padding:30px; border-radius:20px; box-shadow:0 4px 20px rgba(0,0,0,0.1); border:1px solid #eee; text-align:center;">
-<h1>📚 خدمة تلخيص الكتب الدراسية</h1>
-<p style="font-size:19px;">لخصنا كتابك بأفضل طريقة عشان تسهل عليك المذاكرة</p>
-<p>متاح Word و Excel و PowerPoint</p>
-<a class="btn" href="https://t.me/kotobak_maaya_talkhes_bot">👉 اطلب تلخيصك من هنا</a>
+<div class="card">
+<img src="IMG-20261230-WA0100.jpg" alt="كتبك معايا">
+<h1 data-i18n="title"></h1>
+<p data-i18n="desc"></p>
+<p data-i18n="available"></p>
+<div class="formats">
+<span>Word</span>
+<span>Excel</span>
+<span>PowerPoint</span>
 </div>
+<a class="btn" href="https://t.me/kotobak_maaya_talkhes_bot" data-i18n="order"></a>
+<small data-i18n="note"></small>
 </div>
-  <!-- توحيد الخط على نظام الرئيسية -->
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{
-  font-family: 'Cairo', sans-serif !important;
+
+<script>
+const T={
+ar:{pageTitle:"تلخيص الكتب - كتبك معايا",home:"🏠 الرئيسية",summary:"📚 التلخيص",contact:"💬 تواصل معنا",title:"📚 خدمة تلخيص الكتب الدراسية",desc:"هنلخص لك كتابك بأفضل طريقة عشان تسهل عليك المذاكرة",available:"التلخيص متاح بصيغ:",order:"👉 اطلب تلخيصك من هنا",note:"هتتحول لبوت التليجرام تكمل طلبك من هناك"},
+en:{pageTitle:"Book Summaries - Kotobk Ma3aya",home:"🏠 Home",summary:"📚 Summaries",contact:"💬 Contact Us",title:"📚 School Book Summary Service",desc:"We will summarize your book in the best way to make studying easier for you",available:"Summaries are available in:",order:"👉 Order your summary here",note:"You will be taken to the Telegram bot to complete your order"}
+};
+function setLang(l){
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+document.title=T[l].pageTitle;
+document.querySelectorAll("[data-i18n]").forEach(e=>e.innerHTML=T[l][e.dataset.i18n]);
+btnAr.classList.toggle("on",l==="ar");
+btnEn.classList.toggle("on",l==="en");
+localStorage.setItem("lang",l);
 }
-body{
-  font-family: 'Cairo', sans-serif !important;
-  font-weight: 600 !important;
-}
-/* الأزرار اللي فوق - نفس الرئيسية بالظبط */
-a, button, .nav-btn, nav a{
-  font-family: 'Cairo', sans-serif !important;
-  font-weight: 800 !important;
-  font-size: 15px !important;
-  letter-spacing: 0 !important;
-}
-/* العناوين الرئيسية */
-h1{
-  font-weight: 900 !important;
-  font-size: 28px !important;
-  color: #111 !important;
-}
-/* العناوين الفرعية والوصف */
-h2, h3, p, span, div{
-  font-weight: 600 !important;
-}
-/* زرار أطلب تلخيصك */
-button, .btn, a[href*="wa.me"]{
-  font-weight: 800 !important;
-  font-size: 15px !important;
-}
-</style>
+setLang(localStorage.getItem("lang")||"ar");
+</script>
 </body>
 </html>
