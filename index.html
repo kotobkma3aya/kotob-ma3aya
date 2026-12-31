@@ -1750,7 +1750,25 @@ primary.parentNode.insertBefore(hero,primary);
   <button id="sourceClose">✕</button>
   <h3>🤖 عرفتنا منين؟</h3>
   <p id="sourceMsg">قولنا وصلتلنا ازاي عشان نعرف نكبر صح.</p>
- <input id="sourceName" placeholder="اسمك *" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:2px solid #f1e3c8;border-radius:14px;font-family:inherit">
+  <input id="sourceName" placeholder="اسمك *" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:2px solid #f1e3c8;border-radius:14px;font-family:inherit">
+  <select id="sourceGrade" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border:2px solid #f1e3c8;border-radius:14px;font-family:inherit;background:#fff">
+    <option value="">انت في صف ايه؟ 🎒 *</option>
+    <option>الصف الأول الابتدائي</option>
+    <option>الصف الثاني الابتدائي</option>
+    <option>الصف الثالث الابتدائي</option>
+    <option>الصف الرابع الابتدائي</option>
+    <option>الصف الخامس الابتدائي</option>
+    <option>الصف السادس الابتدائي</option>
+    <option>الصف الأول الإعدادي</option>
+    <option>الصف الثاني الإعدادي</option>
+    <option>الصف الثالث الإعدادي</option>
+    <option>الصف الأول الثانوي</option>
+    <option>الصف الثاني الثانوي (علمي)</option>
+    <option>الصف الثاني الثانوي (أدبي)</option>
+    <option>الصف الثاني الثانوي (بكالوريا)</option>
+    <option>الصف الثالث الثانوي</option>
+    <option>ولي أمر / مدرس</option>
+  </select>
   <div class="opts" id="sourceOpts">
     <button data-source="يوتيوب">▶️ يوتيوب</button>
     <button data-source="تليجرام">✈️ تليجرام</button>
@@ -1768,7 +1786,7 @@ primary.parentNode.insertBefore(hero,primary);
 <script>
 const SOURCE_WORKER_URL='https://quiet-sun-1684kotobak-worker.kotobkma3aya.workers.dev';
 const sourceBox=document.getElementById('sourceBox');
-if(!localStorage.getItem('kotobSourceDone2')){
+if(!localStorage.getItem('kotobSourceDone3')){
   setTimeout(()=>sourceBox.hidden=false,4000);
 }
 function closeSource(){
@@ -1778,21 +1796,29 @@ document.getElementById('sourceClose').onclick=closeSource;
 
 async function sendSource(value){
     const name=document.getElementById('sourceName').value.trim();
+    const grade=document.getElementById('sourceGrade').value;
     if(!name){
       document.getElementById('sourceMsg').textContent='اكتب اسمك الأول ✍️';
       document.getElementById('sourceName').focus();
+      return;
+    }
+    if(!grade){
+      document.getElementById('sourceMsg').textContent='اختار انت في صف ايه 🎒';
+      document.getElementById('sourceGrade').focus();
       return;
     }
     document.getElementById('sourceMsg').textContent='بيتبعت...';
     await fetch(SOURCE_WORKER_URL,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({type:'source',text:'🤖 عرفتنا منين؟\n\n👤 الاسم: '+name+'\n📌 الإجابة: '+value+'\n🕐 الوقت: '+new Date().toLocaleString('ar-EG')})
+    body:JSON.stringify({type:'source',text:'🤖 عرفتنا منين؟\n\n👤 الاسم: '+name+'\n🎒 الصف: '+grade+'\n📌 الإجابة: '+value+'\n🕐 الوقت: '+new Date().toLocaleString('ar-EG')})
   });
   document.getElementById('sourceOpts').hidden=true;
   document.getElementById('otherBox').hidden=true;
+  document.getElementById('sourceName').hidden=true;
+  document.getElementById('sourceGrade').hidden=true;
   document.getElementById('sourceMsg').textContent='شكرًا ليك 🤍 وصلنا ردك';
-  localStorage.setItem('kotobSourceDone2','1');
+  localStorage.setItem('kotobSourceDone3','1');
   setTimeout(()=>sourceBox.hidden=true,2000);
 }
 document.querySelectorAll('[data-source]').forEach(b=>{
