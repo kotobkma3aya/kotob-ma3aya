@@ -38,5 +38,50 @@ small{display:block;text-align:center;margin-top:16px;line-height:1.8;opacity:.7
 <a class="btn btn2" href="index.html?app=1.0.0">🌐 كمّل للموقع</a>
 <small>لو ظهرت رسالة تثبيت من مصادر غير معروفة، دوس سماح وبعدين تثبيت</small>
 </div>
+
+<!-- ===== تلج نازل ===== -->
+<canvas id="snowCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990;"></canvas>
+<script>
+(function(){
+  var c=document.getElementById('snowCanvas');
+  var ctx=c.getContext('2d');
+  var flakes=[];
+  function resize(){
+    c.width=window.innerWidth;
+    c.height=window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  var count=window.innerWidth<600?70:120;
+  for(var i=0;i<count;i++){
+    flakes.push({
+      x:Math.random()*window.innerWidth,
+      y:Math.random()*window.innerHeight,
+      r:Math.random()*3+1,
+      speed:Math.random()*1.2+0.5,
+      sway:Math.random()*1.5,
+      phase:Math.random()*Math.PI*2
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle='rgba(125,211,252,0.85)';
+    ctx.beginPath();
+    flakes.forEach(function(f){
+      f.y+=f.speed;
+      f.phase+=0.01;
+      f.x+=Math.sin(f.phase)*f.sway*0.3;
+      if(f.y>c.height+5){f.y=-5;f.x=Math.random()*c.width;}
+      if(f.x>c.width+5)f.x=-5;
+      if(f.x<-5)f.x=c.width+5;
+      ctx.moveTo(f.x,f.y);
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    });
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
 </body>
 </html>
