@@ -3,7 +3,7 @@
   "short_name": "كتبك معايا",
   "id": "/kotob-ma3aya/",
   "description": "كتبك معايا - كل الكتب الخارجية للمرحلة الابتدائية في مكان واحد، حمّل كتابك بضغطة واحدة",
-  "start_url": "/kotob-ma3aya/?app=1.1.0",
+  "start_url": "/kotob-ma3aya/?app=1.1.1",
   "scope": "/kotob-ma3aya/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -25,6 +25,13 @@
       "short_name": "اختار صفك",
       "description": "اختار الصف الدراسي وحمّل كتبك",
       "url": "/kotob-ma3aya/#primary-section",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "تلخيص الكتب",
+      "short_name": "التلخيص",
+      "description": "اطلب تلخيص كتابك",
+      "url": "/kotob-ma3aya/talkhis.html",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
