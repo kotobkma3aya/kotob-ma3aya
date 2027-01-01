@@ -27,7 +27,7 @@
   (function draw(t) {
     if (new Date() >= END_DATE) { c.remove(); return; }
     x.clearRect(0, 0, W, H);
-    x.fillStyle = 'rgba(255,255,255,.9)';
+    x.fillStyle = 'rgba(140,190,230,.95)';
     flakes.forEach(f => {
       f.y += f.s;
       f.x += f.drift * .3 + Math.sin(t / 900 + f.ph) * .4;
