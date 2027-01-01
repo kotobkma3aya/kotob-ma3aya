@@ -1967,7 +1967,7 @@ document.querySelectorAll('#indexNew .idx-card').forEach(card=>{
 const showTerm2 = new Date() >= new Date('2027-01-23');
 document.querySelectorAll('h1,h2,h3,div,section').forEach(e=>{
   const t = e.textContent.trim();
-  if(t.includes('المرحلة الابتدائية (الترم الثاني)') && t.length < 60){
+  if(t.if(t.includes('(الترم الثاني)') && t.length < 60){
     e.style.setProperty('display', showTerm2 ? 'block' : 'none', 'important');
   }
 });
