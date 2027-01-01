@@ -1971,11 +1971,9 @@ document.querySelectorAll('h1,h2,h3,div,section').forEach(e=>{
     e.style.setProperty('display', showTerm2 ? 'block' : 'none', 'important');
   }
 });
-if(showTerm2){
-  document.querySelectorAll('[id$="-term2-card"],a[href*="-term2-card"]').forEach(e=>{
-    e.style.setProperty('display','block','important');
-  });
-}
+document.querySelectorAll('[id$="-term2-card"],a[href*="-term2-card"]').forEach(e=>{
+  e.style.setProperty('display', showTerm2 ? 'block' : 'none', 'important');
+});
 </script>
 <script src="snow.js"></script>
 </body>
