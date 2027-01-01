@@ -5,7 +5,7 @@
   if (new Date() >= END_DATE) return;
 
   const c = document.createElement('canvas');
-  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998';
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999999';
   document.body.appendChild(c);
 
   const x = c.getContext('2d');
